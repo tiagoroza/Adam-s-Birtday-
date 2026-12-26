@@ -1,0 +1,103 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Aniversário do Adam</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;padding:20px;background:#e8efd9;font-family:Arial,sans-serif;color:#44351f;text-align:center}
+main{max-width:520px;margin:auto;background:#fff9e9;border:5px solid white;border-radius:25px;overflow:hidden;box-shadow:0 8px 30px #0002}
+header{background:linear-gradient(#75a94f,#315b2c);color:white;padding:35px 15px}
+header .animals{font-size:42px}
+h1{font-size:48px;margin:12px 0}
+header p{font-size:20px}
+section{padding:22px}
+h2{color:#315b2c}
+.song{background:#fff0c8;border:2px dashed #d5a83e;border-radius:15px;padding:18px;margin:20px 0}
+.song strong{display:block;color:#a9342b;font-size:22px;line-height:1.5}
+button,.reserve{display:block;width:100%;padding:16px;border:0;border-radius:12px;font-size:17px;font-weight:bold;margin-top:12px;cursor:pointer}
+button{background:#315b2c;color:white}
+.manual{background:#e8e0ce;color:#493a25}
+#status{min-height:35px;font-size:14px;margin:12px 0}
+#details{display:none;text-align:left;border-top:2px dashed #d5bd7e;margin-top:20px;padding-top:15px}
+#details.show{display:block}
+.info{background:#edf3e4;border-radius:14px;padding:16px;line-height:2}
+.reserve{background:#e4b43e;color:#382806;text-align:center;text-decoration:none}
+footer{background:#315b2c;color:white;padding:15px}
+</style>
+</head>
+<body>
+<main>
+<header>
+<div class="animals">🐮 🐷 🐥 🐴</div>
+<h1>Adam</h1>
+<p>🎂 Meu primeiro aniversário! 🎂</p>
+<div class="animals">🌻 🌾 🌻</div>
+</header>
+<section>
+<h2>Tem festa na fazendinha!</h2>
+<p>Você foi convidado para uma aventura especial no Sítio do Seu Lobato!</p>
+<p>Mas primeiro precisamos ouvir sua cantoria...</p>
+<div class="song">
+🎶 O desafio é cantar:
+<strong>Seu Lobato tinha um sítio,<br>IA, IA, Ô!</strong>
+</div>
+<button id="sing">🎤 Cantar para abrir o convite</button>
+<p id="status">Toque no botão e cante para liberar os detalhes!</p>
+<button class="manual" id="manual">Não consigo usar o microfone — abrir convite</button>
+<div id="details">
+<h2 style="text-align:center">🎉 Você conseguiu! 🎉</h2>
+<p style="text-align:center">Vamos comemorar juntos!</p>
+<div class="info">
+<strong>🏨 Resort:</strong> htop Royal Sun Suites<br>
+<strong>🇪🇸 Destino:</strong> Espanha<br>
+<strong>📅 Check-in:</strong> 21/04/2027<br>
+<strong>🧳 Check-out:</strong> 25/04/2027<br>
+<strong>🎈 Ocasião:</strong> Primeiro aniversário do Adam!
+</div>
+<p>Cada convidado deverá fazer sua própria reserva pelo link:</p>
+<a class="reserve" href="https://www.loveholidays.ie/holidays/d/l/?date=2027-04-21&departureAirports=DUB&boardBasis=AI&masterId=814765&rooms=2&nights=4&outboundTimeBuckets=0-12&inboundTimeBuckets=12-18&f.kids=Kids+Club&locale=en-IE&utm_source=direct&utm_medium=direct&utm_campaign=ssh-social-share&source=share" target="_blank">🏖️ FAZER MINHA RESERVA</a>
+</div>
+</section>
+<footer>Com carinho, Adam e família ❤️</footer>
+</main>
+<script>
+const btn=document.getElementById('sing');
+const status=document.getElementById('status');
+const details=document.getElementById('details');
+function openInvite(){
+details.classList.add('show');
+status.textContent='🎶 Muito bem! O convite está liberado!';
+btn.textContent='🎉 Convite liberado!';
+btn.disabled=true;
+}
+document.getElementById('manual').onclick=openInvite;
+btn.onclick=function(){
+const Speech=window.SpeechRecognition||window.webkitSpeechRecognition;
+if(!Speech){
+status.textContent='Reconhecimento de voz indisponível. Use o botão abaixo.';
+return;
+}
+const rec=new Speech();
+rec.lang='pt-BR';
+rec.interimResults=true;
+status.textContent='Estou ouvindo... pode cantar!';
+btn.disabled=true;
+rec.onresult=function(e){
+let words='';
+for(let i=0;i<e.results.length;i++) words+=e.results[i][0].transcript+' ';
+if(/lobato|sítio|sitio|ia ia/i.test(words)) openInvite();
+else status.textContent='Tente cantar: Seu Lobato tinha um sítio, IA, IA, Ô!';
+};
+rec.onerror=function(){
+status.textContent='Não consegui ouvir. Tente novamente ou use a opção abaixo.';
+btn.disabled=false;
+};
+rec.onend=function(){if(!details.classList.contains('show'))btn.disabled=false;};
+rec.start();
+};
+</script>
+</body>
+</html>
