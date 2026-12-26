@@ -46,7 +46,6 @@ footer{background:#315b2c;color:white;padding:15px}
 </div>
 <button id="sing">🎤 Cantar para abrir o convite</button>
 <p id="status">Toque no botão e cante para liberar os detalhes!</p>
-<button class="manual" id="manual">Não consigo usar o microfone — abrir convite</button>
 <div id="details">
 <h2 style="text-align:center">🎉 Você conseguiu! 🎉</h2>
 <p style="text-align:center">Vamos comemorar juntos!</p>
@@ -73,7 +72,6 @@ status.textContent='🎶 Muito bem! O convite está liberado!';
 btn.textContent='🎉 Convite liberado!';
 btn.disabled=true;
 }
-document.getElementById('manual').onclick=openInvite;
 btn.onclick=function(){
 const Speech=window.SpeechRecognition||window.webkitSpeechRecognition;
 if(!Speech){
