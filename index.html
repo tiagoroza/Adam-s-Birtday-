@@ -4,51 +4,187 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Aniversário do Adam</title>
+<meta name="theme-color" content="#315b2c">
+<title>Adam - Meu Primeiro Aniversário</title>
+
 <style>
 *{box-sizing:border-box}
-body{margin:0;padding:20px;background:#e8efd9;font-family:Arial,sans-serif;color:#44351f;text-align:center}
-main{max-width:520px;margin:auto;background:#fff9e9;border:5px solid white;border-radius:25px;overflow:hidden;box-shadow:0 8px 30px #0002}
-header{background:linear-gradient(#75a94f,#315b2c);color:white;padding:35px 15px}
-header .animals{font-size:42px}
-h1{font-size:48px;margin:12px 0}
+body{
+ margin:0;padding:16px 12px 30px;
+ background:linear-gradient(135deg,#e8efd9,#f9e8bf);
+ font-family:Arial,sans-serif;color:#44351f;text-align:center
+}
+main{
+ max-width:540px;margin:auto;background:#fff9e9;
+ border:5px solid white;border-radius:25px;
+ overflow:hidden;box-shadow:0 8px 30px #0002
+}
+header{
+ background:linear-gradient(#75a94f,#315b2c);
+ color:white;padding:32px 15px
+}
+.animals{font-size:40px}
+h1{font-size:50px;margin:12px 0}
 header p{font-size:20px}
-section{padding:22px}
+section{padding:20px}
 h2{color:#315b2c}
-.song{background:#fff0c8;border:2px dashed #d5a83e;border-radius:15px;padding:18px;margin:20px 0}
-.song strong{display:block;color:#a9342b;font-size:22px;line-height:1.5}
-button,.reserve{display:block;width:100%;padding:16px;border:0;border-radius:12px;font-size:17px;font-weight:bold;margin-top:12px;cursor:pointer}
-button{background:#315b2c;color:white}
-.manual{background:#e8e0ce;color:#493a25}
-#status{min-height:35px;font-size:14px;margin:12px 0}
-#details{display:none;text-align:left;border-top:2px dashed #d5bd7e;margin-top:20px;padding-top:15px}
+.intro{line-height:1.5}
+.song{
+ background:#fff0c8;border:2px dashed #d5a83e;
+ border-radius:16px;padding:16px;margin:20px 0
+}
+.song strong{
+ display:block;color:#a9342b;font-size:19px;
+ line-height:1.6;margin-top:10px
+}
+.choices{
+ display:grid;grid-template-columns:repeat(2,1fr);
+ gap:8px;margin:16px 0
+}
+button,.reserve{
+ width:100%;border:0;border-radius:12px;
+ padding:14px 8px;font-size:15px;font-weight:bold;
+ cursor:pointer
+}
+.choice{
+ background:#edf3e4;color:#315b2c;
+ border:2px solid #c6d7b6
+}
+.choice.selected{
+ background:#315b2c;color:white;
+ border-color:#315b2c
+}
+.choice:disabled{opacity:.65}
+.sing{
+ background:#315b2c;color:white;
+ font-size:17px;padding:17px
+}
+.sing:disabled{opacity:.65}
+#status{
+ min-height:48px;font-size:14px;
+ line-height:1.5;margin:14px 0
+}
+#details{
+ display:none;text-align:left;
+ border-top:2px dashed #d5bd7e;
+ margin-top:20px;padding-top:15px
+}
 #details.show{display:block}
-.info{background:#edf3e4;border-radius:14px;padding:16px;line-height:2}
-.reserve{background:#e4b43e;color:#382806;text-align:center;text-decoration:none}
-footer{background:#315b2c;color:white;padding:15px}
+.info{
+ background:#edf3e4;border-radius:14px;
+ padding:16px;line-height:2
+}
+.reserve{
+ display:block;background:#e4b43e;
+ color:#382806;text-align:center;
+ text-decoration:none;margin-top:15px;padding:17px
+}
+footer{
+ background:#315b2c;color:white;
+ padding:15px;font-weight:bold
+}
+.note{font-size:12px;color:#786b51;line-height:1.5}
+@media(max-width:360px){
+ .choices{grid-template-columns:1fr}
+}
 </style>
 </head>
+
 <body>
 <main>
+
 <header>
 <div class="animals">🐮 🐷 🐥 🐴</div>
 <h1>Adam</h1>
 <p>🎂 Meu primeiro aniversário! 🎂</p>
 <div class="animals">🌻 🌾 🌻</div>
 </header>
+
 <section>
+
 <h2>Tem festa na fazendinha!</h2>
-<p>Você foi convidado para uma aventura especial no Sítio do Seu Lobato!</p>
-<p>Mas primeiro precisamos ouvir sua cantoria...</p>
+
+<p class="intro">
+Você foi convidado para uma aventura especial
+no Sítio do Seu Lobato!
+</p>
+
+<p><strong>Mas antes, terá que passar por um desafio! 😂</strong></p>
+
 <div class="song">
-🎶 O desafio é cantar:
-<strong>Seu Lobato tinha um sítio,<br>IA, IA, Ô!</strong>
+🎶 DESAFIO DA FAZENDINHA 🎶
+
+<strong>
+Seu Lobato tinha um sítio, IA, IA, Ô!<br>
+E nesse sítio tinha um [animal], IA, IA, Ô!<br>
+Era [som do animal] pra cá,<br>
+era [som do animal] pra lá,<br>
+era [som] pra todo lado, IA, IA, Ô!
+</strong>
+
+<p>Escolha seu animal e cante imitando o som dele!</p>
 </div>
-<button id="sing">🎤 Cantar para abrir o convite</button>
-<p id="status">Toque no botão e cante para liberar os detalhes!</p>
+
+<h3>🐾 Escolha um animal:</h3>
+
+<div class="choices" id="animalChoices">
+
+<button type="button" class="choice" data-animal="cachorro" data-sounds="au au|auau|latido">🐶 Cachorro — au au</button>
+
+<button type="button" class="choice" data-animal="gato" data-sounds="miau|miauu">🐱 Gato — miau</button>
+
+<button type="button" class="choice" data-animal="vaca" data-sounds="muuu|mu">🐮 Vaca — muu</button>
+
+<button type="button" class="choice" data-animal="cavalo" data-sounds="relincho|iiii|hi hi">🐴 Cavalo — relincho</button>
+
+<button type="button" class="choice" data-animal="porco" data-sounds="oinc|oinc oinc">🐷 Porco — oinc oinc</button>
+
+<button type="button" class="choice" data-animal="pato" data-sounds="qua qua|quack">🦆 Pato — quá quá</button>
+
+<button type="button" class="choice" data-animal="galo" data-sounds="cocorico|có có ri có">🐓 Galo — cocoricó</button>
+
+<button type="button" class="choice" data-animal="galinha" data-sounds="cocó|co co">🐔 Galinha — có có</button>
+
+<button type="button" class="choice" data-animal="ovelha" data-sounds="beee|bé bé|mee">🐑 Ovelha — béé</button>
+
+<button type="button" class="choice" data-animal="cabra" data-sounds="meee|mé mé|beee">🐐 Cabra — méé</button>
+
+<button type="button" class="choice" data-animal="burro" data-sounds="io io|hi ho">🫏 Burro — ió ió</button>
+
+<button type="button" class="choice" data-animal="leao" data-sounds="rugido|grrr|roar">🦁 Leão — grrr</button>
+
+<button type="button" class="choice" data-animal="macaco" data-sounds="uh uh ah ah|gritos|macaco">🐵 Macaco — uh uh ah ah</button>
+
+<button type="button" class="choice" data-animal="elefante" data-sounds="trombeta|barrito|pruu">🐘 Elefante — trombeta</button>
+
+<button type="button" class="choice" data-animal="sapo" data-sounds="coax|croac|coach">🐸 Sapo — croac croac</button>
+
+<button type="button" class="choice" data-animal="lobo" data-sounds="uivo|auuu|au au">🐺 Lobo — auuu</button>
+
+<button type="button" class="choice" data-animal="peru" data-sounds="glu glu|gluglu">🦃 Peru — glu glu</button>
+
+<button type="button" class="choice" data-animal="passarinho" data-sounds="piu piu|pio pio|canto">🐦 Passarinho — piu piu</button>
+
+<button type="button" class="choice" data-animal="cobra" data-sounds="sss|chiado|ssss">🐍 Cobra — sss</button>
+
+</div>
+
+<button type="button" id="sing" class="sing">
+🎤 Cantar para abrir o convite
+</button>
+
+<p id="status">
+Escolha um animal e toque no microfone para começar!
+</p>
+
 <div id="details">
+
 <h2 style="text-align:center">🎉 Você conseguiu! 🎉</h2>
-<p style="text-align:center">Vamos comemorar juntos!</p>
+
+<p style="text-align:center">
+Parabéns! Você passou pelo desafio da fazendinha!
+</p>
+
 <div class="info">
 <strong>🏨 Resort:</strong> htop Royal Sun Suites<br>
 <strong>🇪🇸 Destino:</strong> Espanha<br>
@@ -56,46 +192,174 @@ footer{background:#315b2c;color:white;padding:15px}
 <strong>🧳 Check-out:</strong> 25/04/2027<br>
 <strong>🎈 Ocasião:</strong> Primeiro aniversário do Adam!
 </div>
-<p>Cada convidado deverá fazer sua própria reserva pelo link:</p>
-<a class="reserve" href="https://www.loveholidays.ie/holidays/d/l/?date=2027-04-21&departureAirports=DUB&boardBasis=AI&masterId=814765&rooms=2&nights=4&outboundTimeBuckets=0-12&inboundTimeBuckets=12-18&f.kids=Kids+Club&locale=en-IE&utm_source=direct&utm_medium=direct&utm_campaign=ssh-social-share&source=share" target="_blank">🏖️ FAZER MINHA RESERVA</a>
+
+<p>
+Cada convidado deverá fazer sua própria reserva
+pelo link abaixo:
+</p>
+
+<a class="reserve"
+href="https://www.loveholidays.ie/holidays/d/l/?date=2027-04-21&departureAirports=DUB&boardBasis=AI&masterId=814765&rooms=2&nights=4&outboundTimeBuckets=0-12&inboundTimeBuckets=12-18&f.kids=Kids+Club&locale=en-IE&utm_source=direct&utm_medium=direct&utm_campaign=ssh-social-share&source=share"
+target="_blank" rel="noopener">
+🏖️ FAZER MINHA RESERVA
+</a>
+
+<p class="note">
+Confira os valores, disponibilidade e condições
+diretamente na página de reserva.
+</p>
+
 </div>
 </section>
-<footer>Com carinho, Adam e família ❤️</footer>
+
+<footer>
+Com carinho, Adam, papai e mamãe! ❤️
+</footer>
+
 </main>
+
 <script>
 const btn=document.getElementById('sing');
 const status=document.getElementById('status');
 const details=document.getElementById('details');
+
+let selectedAnimal=null;
+let selectedSounds=[];
+
+document.querySelectorAll('.choice').forEach(choice=>{
+ choice.addEventListener('click',()=>{
+  document.querySelectorAll('.choice').forEach(b=>{
+   b.classList.remove('selected');
+  });
+
+  choice.classList.add('selected');
+  selectedAnimal=choice.dataset.animal;
+  selectedSounds=choice.dataset.sounds.split('|');
+
+  status.textContent=
+  'Você escolheu '+selectedAnimal+
+  '! Agora cante e imite o som desse animal.';
+ });
+});
+
+function normalize(s){
+ return s.toLowerCase()
+ .normalize('NFD')
+ .replace(/[\u0300-\u036f]/g,'')
+ .replace(/[^a-z0-9\s]/g,' ')
+ .replace(/\s+/g,' ')
+ .trim();
+}
+
 function openInvite(){
-details.classList.add('show');
-status.textContent='🎶 Muito bem! O convite está liberado!';
-btn.textContent='🎉 Convite liberado!';
-btn.disabled=true;
+ details.classList.add('show');
+
+ status.textContent=
+ '🎶 Muito bem! Você cantou e imitou o animal!';
+
+ btn.textContent='🎉 Convite liberado!';
+ btn.disabled=true;
+
+ document.querySelectorAll('.choice').forEach(b=>{
+  b.disabled=true;
+ });
 }
+
 btn.onclick=function(){
-const Speech=window.SpeechRecognition||window.webkitSpeechRecognition;
-if(!Speech){
-status.textContent='Reconhecimento de voz indisponível. Use o botão abaixo.';
-return;
-}
-const rec=new Speech();
-rec.lang='pt-BR';
-rec.interimResults=true;
-status.textContent='Estou ouvindo... pode cantar!';
-btn.disabled=true;
-rec.onresult=function(e){
-let words='';
-for(let i=0;i<e.results.length;i++) words+=e.results[i][0].transcript+' ';
-if(/lobato|sítio|sitio|ia ia/i.test(words)) openInvite();
-else status.textContent='Tente cantar: Seu Lobato tinha um sítio, IA, IA, Ô!';
-};
-rec.onerror=function(){
-status.textContent='Não consegui ouvir. Tente novamente ou use a opção abaixo.';
-btn.disabled=false;
-};
-rec.onend=function(){if(!details.classList.contains('show'))btn.disabled=false;};
-rec.start();
+
+ if(!selectedAnimal){
+  status.textContent='Primeiro escolha um animal!';
+  return;
+ }
+
+ const Speech=
+ window.SpeechRecognition||
+ window.webkitSpeechRecognition;
+
+ if(!Speech){
+  status.textContent=
+  'Seu navegador não oferece reconhecimento de voz. '+
+  'Tente utilizar um navegador compatível com reconhecimento de fala.';
+  return;
+ }
+
+ const rec=new Speech();
+
+ rec.lang='pt-BR';
+ rec.interimResults=true;
+ rec.continuous=true;
+
+ status.textContent=
+ '🎤 Estou ouvindo! Cante a música e imite o som do '+
+ selectedAnimal+'...';
+
+ btn.disabled=true;
+
+ let heard='';
+
+ rec.onresult=function(e){
+
+  heard='';
+
+  for(let i=0;i<e.results.length;i++){
+   heard+=' '+e.results[i][0].transcript;
+  }
+
+  const t=normalize(heard);
+
+  const animalOK=
+  t.includes(normalize(selectedAnimal));
+
+  const songOK=
+  /seu lobato|tinha um sitio|ia ia/.test(t);
+
+  const soundOK=
+  selectedSounds.some(s=>
+   t.includes(normalize(s))
+  );
+
+  if(animalOK && songOK && soundOK){
+   rec.stop();
+   openInvite();
+  }else{
+
+   let missing=[];
+
+   if(!songOK)
+    missing.push('cante a parte do Seu Lobato');
+
+   if(!animalOK)
+    missing.push('fale o nome do animal');
+
+   if(!soundOK)
+    missing.push('imite o som: '+selectedSounds[0]);
+
+   status.textContent=
+   'Ainda falta: '+missing.join('; ')+'. Continue cantando!';
+  }
+ };
+
+ rec.onerror=function(){
+  status.textContent=
+  'Não consegui reconhecer sua voz. Confira a permissão do microfone e tente novamente.';
+  btn.disabled=false;
+ };
+
+ rec.onend=function(){
+  if(!details.classList.contains('show')){
+   btn.disabled=false;
+  }
+ };
+
+ try{
+  rec.start();
+ }catch(e){
+  status.textContent=
+  'Não foi possível iniciar o microfone. Tente novamente.';
+  btn.disabled=false;
+ }
 };
 </script>
+
 </body>
 </html>
