@@ -5,6 +5,12 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#315b2c">
+
+<!-- Solicita revalidação do conteúdo em cache -->
+<meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+<meta http-equiv="Pragma" content="no-cache">
+<meta http-equiv="Expires" content="0">
+
 <title>Adam - Meu Primeiro Aniversário</title>
 
 <style>
@@ -130,41 +136,23 @@ era [som] pra todo lado, IA, IA, Ô!
 <div class="choices" id="animalChoices">
 
 <button type="button" class="choice" data-animal="cachorro" data-sounds="au au|auau|latido">🐶 Cachorro — au au</button>
-
 <button type="button" class="choice" data-animal="gato" data-sounds="miau|miauu">🐱 Gato — miau</button>
-
 <button type="button" class="choice" data-animal="vaca" data-sounds="muuu|mu">🐮 Vaca — muu</button>
-
 <button type="button" class="choice" data-animal="cavalo" data-sounds="relincho|iiii|hi hi">🐴 Cavalo — relincho</button>
-
 <button type="button" class="choice" data-animal="porco" data-sounds="oinc|oinc oinc">🐷 Porco — oinc oinc</button>
-
 <button type="button" class="choice" data-animal="pato" data-sounds="qua qua|quack">🦆 Pato — quá quá</button>
-
-<button type="button" class="choice" data-animal="galo" data-sounds="cocorico|có có ri có">🐓 Galo — cocoricó</button>
-
+<button type="button" class="choice" data-animal="galo" data-sounds="cocorico|co co ri co">🐓 Galo — cocoricó</button>
 <button type="button" class="choice" data-animal="galinha" data-sounds="cocó|co co">🐔 Galinha — có có</button>
-
 <button type="button" class="choice" data-animal="ovelha" data-sounds="beee|bé bé|mee">🐑 Ovelha — béé</button>
-
 <button type="button" class="choice" data-animal="cabra" data-sounds="meee|mé mé|beee">🐐 Cabra — méé</button>
-
 <button type="button" class="choice" data-animal="burro" data-sounds="io io|hi ho">🫏 Burro — ió ió</button>
-
 <button type="button" class="choice" data-animal="leao" data-sounds="rugido|grrr|roar">🦁 Leão — grrr</button>
-
 <button type="button" class="choice" data-animal="macaco" data-sounds="uh uh ah ah|gritos|macaco">🐵 Macaco — uh uh ah ah</button>
-
 <button type="button" class="choice" data-animal="elefante" data-sounds="trombeta|barrito|pruu">🐘 Elefante — trombeta</button>
-
 <button type="button" class="choice" data-animal="sapo" data-sounds="coax|croac|coach">🐸 Sapo — croac croac</button>
-
 <button type="button" class="choice" data-animal="lobo" data-sounds="uivo|auuu|au au">🐺 Lobo — auuu</button>
-
 <button type="button" class="choice" data-animal="peru" data-sounds="glu glu|gluglu">🦃 Peru — glu glu</button>
-
 <button type="button" class="choice" data-animal="passarinho" data-sounds="piu piu|pio pio|canto">🐦 Passarinho — piu piu</button>
-
 <button type="button" class="choice" data-animal="cobra" data-sounds="sss|chiado|ssss">🐍 Cobra — sss</button>
 
 </div>
@@ -173,7 +161,7 @@ era [som] pra todo lado, IA, IA, Ô!
 🎤 Cantar para abrir o convite
 </button>
 
-<p id="status">
+<p id="status" aria-live="polite">
 Escolha um animal e toque no microfone para começar!
 </p>
 
