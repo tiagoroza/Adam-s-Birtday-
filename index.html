@@ -9,38 +9,34 @@
 <meta http-equiv="Pragma" content="no-cache">
 <meta http-equiv="Expires" content="0">
 <title>Adam — Meu Primeiro Aniversário</title>
+
 <style>
-:root{--green:#315b2c;--leaf:#709b4e;--cream:#fff9e9;--gold:#e5b53d;--red:#a9342b;--ink:#44351f}
 *{box-sizing:border-box}
-body{margin:0;padding:16px 12px 30px;background:linear-gradient(135deg,#e8efd9,#f9e8bf);font-family:Arial,sans-serif;color:var(--ink);text-align:center}
-main{max-width:540px;margin:auto;background:var(--cream);border:5px solid white;border-radius:25px;overflow:hidden;box-shadow:0 8px 30px #0002}
+body{margin:0;padding:14px 10px 25px;background:linear-gradient(135deg,#e8efd9,#f9e8bf);font-family:Arial,sans-serif;color:#44351f;text-align:center}
+main{max-width:540px;margin:auto;background:#fff9e9;border:5px solid white;border-radius:24px;overflow:hidden;box-shadow:0 8px 30px #0002}
 .page{display:none}
-.page.active{display:block;animation:appear .35s ease}
-@keyframes appear{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
-.cover{padding:18px 18px 26px;background:linear-gradient(#fff9e9,#f8edcf)}
-.cover-title{font-family:Georgia,serif;color:var(--green);font-size:clamp(28px,7vw,39px);line-height:1.12;margin:12px 0 16px;font-weight:bold}
-.cover-title small{display:block;color:#a45a27;font-size:.57em;margin-top:8px}
-.adam-photo{display:block;width:100%;max-width:460px;height:auto;margin:0 auto 17px;border:6px solid white;border-radius:22px;box-shadow:0 5px 18px #0003}
-.cover-copy{font-size:18px;font-weight:bold;color:#6b512b;margin:12px 0 15px;line-height:1.45}
-.second-cover{padding:14px 14px 24px;background:linear-gradient(#fff9e9,#f8edcf)}
-.second-cover-image{display:block;width:100%;height:auto;border:6px solid white;border-radius:22px;box-shadow:0 5px 18px #0003}
-.second-cover-copy{font-family:Georgia,serif;color:var(--green);font-size:22px;font-weight:bold;line-height:1.35;margin:16px 8px}
-.open-btn,.sing,.stop,.reserve{width:100%;border:0;border-radius:14px;padding:16px 12px;font-size:17px;font-weight:bold;cursor:pointer}
-.open-btn{background:linear-gradient(#79b83e,#438a25);color:white;box-shadow:0 5px 0 #2d681d;text-shadow:0 1px 2px #0004}
-.continue-btn{background:linear-gradient(#e9bd48,#d99a22);color:#4b3210;box-shadow:0 5px 0 #b77c17}
-.music-note{font-size:12px;color:#7c704f;margin-top:12px;line-height:1.4}
+.page.active{display:block;animation:appear .3s ease}
+@keyframes appear{from{opacity:0}to{opacity:1}}
+.cover{padding:10px;background:#fff9e9}
+.cover-image{display:block;width:100%;height:auto;border-radius:18px}
+.open-btn,.sing,.stop,.reserve{width:100%;border:0;border-radius:13px;padding:16px 10px;font-size:17px;font-weight:bold;cursor:pointer}
+.open-btn{margin:12px 0;background:linear-gradient(#e9bd48,#d99a22);color:#4b3210;box-shadow:0 4px 0 #b77c17}
+.second-cover{padding:12px;background:#fff9e9}
+.second-cover-image{display:block;width:100%;height:auto;border-radius:18px;border:5px solid white;box-shadow:0 4px 15px #0002}
+.second-cover-copy{font-family:Georgia,serif;color:#315b2c;font-size:21px;font-weight:bold;line-height:1.4}
+.continue-btn{background:linear-gradient(#79b83e,#438a25);color:white;box-shadow:0 4px 0 #2d681d}
 header{background:linear-gradient(135deg,#75a94f,#315b2c);color:white;padding:22px 15px}
 header .animals{font-size:34px}
 header h1{font-family:Georgia,serif;font-size:42px;margin:6px 0}
 header p{margin:5px 0;font-size:17px}
-section.content{padding:20px}
-h2{color:var(--green)}
+.content{padding:20px}
+h2{color:#315b2c}
 .intro{line-height:1.5}
 .song{background:#fff0c8;border:2px dashed #d5a83e;border-radius:16px;padding:16px;margin:18px 0}
 .song strong{display:block;color:#a9342b;font-size:18px;line-height:1.7;margin-top:10px}
 .choices{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin:16px 0}
 .choice{background:#edf3e4;color:#315b2c;border:2px solid #c6d7b6;border-radius:12px;padding:12px 6px;font-size:14px;font-weight:bold;cursor:pointer}
-.choice.selected{background:#315b2c;color:white;border-color:#315b2c}
+.choice.selected{background:#315b2c;color:white}
 .choice:disabled{opacity:.6}
 .karaoke{background:#fff7df;border:2px solid #e3c56d;border-radius:18px;padding:17px;margin-top:20px}
 .karaoke h3{color:#315b2c;margin-top:0}
@@ -59,44 +55,28 @@ footer{background:#315b2c;color:white;padding:15px;font-weight:bold}
 @media(max-width:360px){.choices{grid-template-columns:1fr}}
 </style>
 </head>
+
 <body>
 <main>
 
-<!-- PRIMEIRA CAPA -->
+<!-- PRIMEIRA TELA: FOTO COMO CAPA -->
 <div id="coverPage" class="page active">
  <div class="cover">
-  <div class="cover-title">Adam<small>Meu Primeiro Aniversário</small></div>
-
   <img src="./adam_invite.jfif"
-       alt="Adam no Sítio do Seu Lobato"
-       class="adam-photo">
+       alt="Adam — Meu primeiro aniversário"
+       class="cover-image">
 
-  <p class="cover-copy">
-   Uma aventura especial está esperando por você!<br>
-   Para abrir o convite, clique aqui…
-  </p>
-
-  <button type="button" id="farmMusicToggle" class="open-btn">
-   🎵 TOCAR MÚSICA DA FAZENDINHA
+  <button type="button" id="openInvite" class="open-btn">
+   🌻 MAIS INFORMAÇÕES
   </button>
-
-  <button type="button" id="openInvite" class="open-btn"
-   style="margin-top:12px;background:linear-gradient(#e9bd48,#d99a22);color:#4b3210;box-shadow:0 5px 0 #b77c17">
-   🌻 ABRIR MEU CONVITE 🐮
-  </button>
-
-  <p class="music-note">
-   Toque em “Tocar música” para ouvir a instrumental enquanto estiver nesta capa.
-   Depois, toque em “Abrir meu convite”.
-  </p>
  </div>
 </div>
 
-<!-- SEGUNDA CAPA COM A NOVA FOTO -->
+<!-- SEGUNDA TELA: NOVA IMAGEM DA FAZENDA -->
 <div id="secondCoverPage" class="page">
  <div class="second-cover">
   <img src="./adam-fazendinha.jpg"
-       alt="Adam comemorando seu primeiro aniversário na fazendinha"
+       alt="Adam na fazendinha"
        class="second-cover-image">
 
   <p class="second-cover-copy">
@@ -109,7 +89,7 @@ footer{background:#315b2c;color:white;padding:15px;font-weight:bold}
  </div>
 </div>
 
-<!-- DESAFIO E CONVITE -->
+<!-- TERCEIRA TELA: DESAFIO E CONVITE -->
 <div id="challengePage" class="page">
  <header>
   <div class="animals">🐮 🐷 🐥 🐴</div>
@@ -140,7 +120,7 @@ footer{background:#315b2c;color:white;padding:15px;font-weight:bold}
 
   <h3>🐾 Escolha um animal:</h3>
 
-  <div class="choices" id="animalChoices">
+  <div class="choices">
    <button class="choice" data-animal="cachorro">🐶 Cachorro — au au</button>
    <button class="choice" data-animal="gato">🐱 Gato — miau</button>
    <button class="choice" data-animal="vaca">🐮 Vaca — muu</button>
@@ -152,7 +132,7 @@ footer{background:#315b2c;color:white;padding:15px;font-weight:bold}
    <button class="choice" data-animal="ovelha">🐑 Ovelha — béé</button>
    <button class="choice" data-animal="cabra">🐐 Cabra — méé</button>
    <button class="choice" data-animal="burro">🫏 Burro — ió ió</button>
-   <button class="choice" data-animal="leão">🦁 Leão — grrr</button>
+   <button class="choice" data-animal="leao">🦁 Leão — grrr</button>
    <button class="choice" data-animal="macaco">🐵 Macaco — uh uh ah ah</button>
    <button class="choice" data-animal="elefante">🐘 Elefante — trombeta</button>
    <button class="choice" data-animal="sapo">🐸 Sapo — croac croac</button>
@@ -170,11 +150,11 @@ footer{background:#315b2c;color:white;padding:15px;font-weight:bold}
    </p>
 
    <div id="lyrics">
-    <div class="lyric" data-line="0">🎵 Seu Lobato tinha um sítio, IA, IA, Ô!</div>
-    <div class="lyric" data-line="1">🎵 E nesse sítio tinha um animal, IA, IA, Ô!</div>
-    <div class="lyric" data-line="2">🎵 Era o som do animal pra cá!</div>
-    <div class="lyric" data-line="3">🎵 Era o som do animal pra lá!</div>
-    <div class="lyric" data-line="4">🎵 Era o som pra todo lado, IA, IA, Ô!</div>
+    <div class="lyric">🎵 Seu Lobato tinha um sítio, IA, IA, Ô!</div>
+    <div class="lyric">🎵 E nesse sítio tinha um animal, IA, IA, Ô!</div>
+    <div class="lyric">🎵 Era o som do animal pra cá!</div>
+    <div class="lyric">🎵 Era o som do animal pra lá!</div>
+    <div class="lyric">🎵 Era o som pra todo lado, IA, IA, Ô!</div>
    </div>
 
    <button type="button" id="sing" class="sing">
@@ -205,9 +185,7 @@ footer{background:#315b2c;color:white;padding:15px;font-weight:bold}
     <strong>🎈 Ocasião:</strong> Primeiro aniversário do Adam!
    </div>
 
-   <p>
-    Cada convidado deverá fazer sua própria reserva pelo link abaixo:
-   </p>
+   <p>Cada convidado deverá fazer sua própria reserva pelo link abaixo:</p>
 
    <a class="reserve"
     href="https://www.loveholidays.ie/holidays/d/l/?date=2027-04-21&amp;departureAirports=DUB&amp;boardBasis=AI&amp;masterId=814765&amp;rooms=2&amp;nights=4&amp;outboundTimeBuckets=0-12&amp;inboundTimeBuckets=12-18&amp;f.kids=Kids+Club&amp;locale=en-IE&amp;utm_source=direct&amp;utm_medium=direct&amp;utm_campaign=ssh-social-share&amp;source=share"
@@ -216,7 +194,7 @@ footer{background:#315b2c;color:white;padding:15px;font-weight:bold}
    </a>
 
    <p class="note">
-    Confira os valores, disponibilidade e condições diretamente na página de reserva.
+    Confira valores, disponibilidade e condições diretamente na página de reserva.
    </p>
   </div>
  </section>
@@ -225,22 +203,25 @@ footer{background:#315b2c;color:white;padding:15px;font-weight:bold}
 </div>
 </main>
 
-<!-- MP3 DO KARAOKÊ: PRECISA ESTAR NA MESMA PASTA -->
-<audio id="karaokeAudio" src="./seu-lobato-karaoke.mp3" preload="none"></audio>
+<!-- ÁUDIO DO KARAOKÊ -->
+<audio id="karaokeAudio" src="./seu-lobato-karaoke.mp3" preload="auto"></audio>
 
 <script>
 const coverPage=document.getElementById('coverPage');
 const secondCoverPage=document.getElementById('secondCoverPage');
 const challengePage=document.getElementById('challengePage');
+const karaokeAudio=document.getElementById('karaokeAudio');
+
 const openButton=document.getElementById('openInvite');
-const enterChallengeButton=document.getElementById('enterChallenge');
-const farmMusicToggle=document.getElementById('farmMusicToggle');
+const enterButton=document.getElementById('enterChallenge');
 
-let farmAudioContext=null;
-let farmLoopTimer=null;
+let farmContext=null;
+let farmTimer=null;
 let farmPlaying=false;
+let farmStarted=false;
+let musicMode='farm';
 
-// Música instrumental original com clima alegre de fazendinha.
+// Instrumental original com clima alegre de fazendinha.
 const farmNotes=[
  523.25,659.25,783.99,659.25,
  587.33,698.46,783.99,698.46,
@@ -248,104 +229,104 @@ const farmNotes=[
 ];
 
 function farmNote(freq,start,duration){
- const o=farmAudioContext.createOscillator();
- const g=farmAudioContext.createGain();
+ if(!farmContext)return;
 
- o.type='triangle';
- o.frequency.value=freq;
+ const osc=farmContext.createOscillator();
+ const gain=farmContext.createGain();
 
- g.gain.setValueAtTime(.0001,start);
- g.gain.exponentialRampToValueAtTime(.055,start+.04);
- g.gain.exponentialRampToValueAtTime(.0001,start+duration);
+ osc.type='triangle';
+ osc.frequency.value=freq;
 
- o.connect(g);
- g.connect(farmAudioContext.destination);
+ gain.gain.setValueAtTime(.0001,start);
+ gain.gain.exponentialRampToValueAtTime(.045,start+.04);
+ gain.gain.exponentialRampToValueAtTime(.0001,start+duration);
 
- o.start(start);
- o.stop(start+duration+.03);
+ osc.connect(gain);
+ gain.connect(farmContext.destination);
+
+ osc.start(start);
+ osc.stop(start+duration+.03);
 }
 
-function playFarmMusic(){
- if(!farmAudioContext||!farmPlaying)return;
+function farmLoop(){
+ if(!farmPlaying||!farmContext||musicMode!=='farm')return;
 
- let t=farmAudioContext.currentTime+.04;
+ let time=farmContext.currentTime+.04;
 
- farmNotes.forEach((n,i)=>{
-  farmNote(n,t,.24);
-  if(i%3===0)farmNote(n/2,t,.32);
-  t+=.29;
+ farmNotes.forEach((note,i)=>{
+  farmNote(note,time,.24);
+  if(i%3===0)farmNote(note/2,time,.30);
+  time+=.29;
  });
 
- farmLoopTimer=setTimeout(
-  playFarmMusic,
-  farmNotes.length*290
- );
+ farmTimer=setTimeout(farmLoop,farmNotes.length*290);
 }
 
 async function startFarmMusic(){
- try{
-  const AC=window.AudioContext||window.webkitAudioContext;
-  if(!AC)return;
+ if(farmStarted||musicMode!=='farm')return;
 
-  farmAudioContext=new AC();
-  await farmAudioContext.resume();
+ const Audio=window.AudioContext||window.webkitAudioContext;
+ if(!Audio)return;
+
+ try{
+  farmContext=new Audio();
+  await farmContext.resume();
 
   farmPlaying=true;
-  playFarmMusic();
- }catch(e){}
+  farmStarted=true;
+  farmLoop();
+ }catch(error){
+  farmPlaying=false;
+ }
 }
 
 function stopFarmMusic(){
  farmPlaying=false;
 
- if(farmLoopTimer)clearTimeout(farmLoopTimer);
+ if(farmTimer){
+  clearTimeout(farmTimer);
+  farmTimer=null;
+ }
 
- if(farmAudioContext){
-  const c=farmAudioContext;
-  farmAudioContext=null;
-  c.close().catch(()=>{});
+ if(farmContext){
+  const oldContext=farmContext;
+  farmContext=null;
+  oldContext.close().catch(()=>{});
  }
 }
 
-farmMusicToggle.addEventListener('click',async()=>{
- if(farmPlaying){
-  stopFarmMusic();
-  farmMusicToggle.textContent='🎵 TOCAR MÚSICA DA FAZENDINHA';
- }else{
-  await startFarmMusic();
-  if(farmPlaying){
-   farmMusicToggle.textContent='⏸️ PAUSAR MÚSICA';
-  }
- }
+// Tenta iniciar automaticamente ao abrir o link.
+// Se o Safari bloquear, o primeiro toque inicia a música.
+window.addEventListener('load',()=>{
+ startFarmMusic();
 });
 
-openButton.addEventListener('click',()=>{
- stopFarmMusic();
- farmMusicToggle.textContent='🎵 TOCAR MÚSICA DA FAZENDINHA';
+document.addEventListener('pointerdown',()=>{
+ if(!farmStarted&&musicMode==='farm'){
+  startFarmMusic();
+ }
+},{once:true});
 
+// MUDAR DE TELA SEM PARAR A MÚSICA
+openButton.addEventListener('click',()=>{
  coverPage.classList.remove('active');
  secondCoverPage.classList.add('active');
-
  window.scrollTo({top:0,behavior:'smooth'});
 });
 
-enterChallengeButton.addEventListener('click',()=>{
- stopFarmMusic();
-
+enterButton.addEventListener('click',()=>{
  secondCoverPage.classList.remove('active');
  challengePage.classList.add('active');
-
  window.scrollTo({top:0,behavior:'smooth'});
 });
 
-// ELEMENTOS DO KARAOKÊ
+// ELEMENTOS DO DESAFIO
 const singButton=document.getElementById('sing');
 const stopButton=document.getElementById('stop');
 const statusText=document.getElementById('status');
 const details=document.getElementById('details');
 const karaokeIntro=document.getElementById('karaokeIntro');
-const lyricElements=document.querySelectorAll('.lyric');
-const karaokeAudio=document.getElementById('karaokeAudio');
+const lyrics=document.querySelectorAll('.lyric');
 
 let selectedAnimal=null;
 let recognition=null;
@@ -355,13 +336,12 @@ let transcriptBuffer='';
 let lyricTimer=null;
 let currentLine=0;
 
-// ESCOLHA DO ANIMAL
 document.querySelectorAll('.choice').forEach(choice=>{
  choice.addEventListener('click',()=>{
   if(musicRunning||unlocked)return;
 
-  document.querySelectorAll('.choice').forEach(b=>{
-   b.classList.remove('selected');
+  document.querySelectorAll('.choice').forEach(button=>{
+   button.classList.remove('selected');
   });
 
   choice.classList.add('selected');
@@ -373,9 +353,8 @@ document.querySelectorAll('.choice').forEach(choice=>{
  });
 });
 
-// NORMALIZAR TEXTO
-function normalize(s){
- return s.toLowerCase()
+function normalize(text){
+ return text.toLowerCase()
   .normalize('NFD')
   .replace(/[\u0300-\u036f]/g,'')
   .replace(/[^a-z0-9\s]/g,' ')
@@ -383,53 +362,52 @@ function normalize(s){
   .trim();
 }
 
-// FRASE QUE LIBERA O CONVITE
-function checkUnlock(s){
- return /\b(?:pra|para)\s+todo\s+lado\b/.test(normalize(s));
+function checkUnlock(text){
+ return /\b(?:pra|para)\s+todo\s+lado\b/.test(normalize(text));
 }
 
-// SINCRONIA VISUAL DA LETRA
 const lineDurations=[5000,5000,4000,4000,5000];
 
-function highlightLine(i){
- lyricElements.forEach(x=>x.classList.remove('active'));
- lyricElements[i].classList.add('active');
- currentLine=i;
+function highlightLine(index){
+ lyrics.forEach(line=>line.classList.remove('active'));
+ lyrics[index].classList.add('active');
+ currentLine=index;
 }
 
 function startLyrics(){
  currentLine=0;
  highlightLine(0);
 
- function next(){
+ function nextLine(){
   if(!musicRunning)return;
 
   currentLine=(currentLine+1)%5;
   highlightLine(currentLine);
 
-  lyricTimer=setTimeout(next,lineDurations[currentLine]);
+  lyricTimer=setTimeout(nextLine,lineDurations[currentLine]);
  }
 
- lyricTimer=setTimeout(next,lineDurations[0]);
+ lyricTimer=setTimeout(nextLine,lineDurations[0]);
 }
 
-// PARAR KARAOKÊ
 function stopKaraoke(){
  musicRunning=false;
 
- if(lyricTimer)clearTimeout(lyricTimer);
+ if(lyricTimer){
+  clearTimeout(lyricTimer);
+  lyricTimer=null;
+ }
 
  if(recognition){
-  const r=recognition;
+  const oldRecognition=recognition;
   recognition=null;
-  try{r.stop()}catch(e){}
+  try{oldRecognition.stop()}catch(error){}
  }
 
  karaokeAudio.pause();
  karaokeAudio.currentTime=0;
 
- lyricElements.forEach(x=>x.classList.remove('active'));
-
+ lyrics.forEach(line=>line.classList.remove('active'));
  stopButton.style.display='none';
 
  if(!unlocked){
@@ -438,7 +416,6 @@ function stopKaraoke(){
  }
 }
 
-// LIBERAR CONVITE
 function openDetails(){
  if(unlocked)return;
 
@@ -453,38 +430,34 @@ function openDetails(){
  singButton.textContent='🎉 CONVITE LIBERADO!';
  singButton.disabled=true;
 
- document.querySelectorAll('.choice').forEach(b=>{
-  b.disabled=true;
+ document.querySelectorAll('.choice').forEach(button=>{
+  button.disabled=true;
  });
 
- details.scrollIntoView({
-  behavior:'smooth',
-  block:'start'
- });
+ details.scrollIntoView({behavior:'smooth',block:'start'});
 }
 
-// RECONHECIMENTO DE VOZ
 function startRecognition(){
- const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+ const Speech=window.SpeechRecognition||window.webkitSpeechRecognition;
 
- if(!SR){
+ if(!Speech){
   statusText.textContent=
-   'Seu navegador não oferece reconhecimento de voz. Experimente Chrome ou outro aparelho compatível.';
+   'Este navegador não oferece reconhecimento de voz. Experimente um navegador compatível.';
   return false;
  }
 
- recognition=new SR();
+ recognition=new Speech();
  recognition.lang='pt-BR';
  recognition.continuous=true;
  recognition.interimResults=true;
  recognition.maxAlternatives=3;
 
- recognition.onresult=e=>{
+ recognition.onresult=function(event){
   if(unlocked)return;
 
-  for(let i=e.resultIndex;i<e.results.length;i++){
-   for(let j=0;j<e.results[i].length;j++){
-    transcriptBuffer+=' '+e.results[i][j].transcript;
+  for(let i=event.resultIndex;i<event.results.length;i++){
+   for(let j=0;j<event.results[i].length;j++){
+    transcriptBuffer+=' '+event.results[i][j].transcript;
 
     if(checkUnlock(transcriptBuffer)){
      openDetails();
@@ -494,36 +467,34 @@ function startRecognition(){
   }
  };
 
- recognition.onerror=e=>{
-  if(unlocked||e.error==='aborted')return;
+ recognition.onerror=function(event){
+  if(unlocked||event.error==='aborted')return;
 
   statusText.textContent=
-   'Problema no microfone: '+e.error+
+   'Problema no microfone: '+event.error+
    '. Confira a permissão e tente novamente.';
 
   stopKaraoke();
  };
 
- recognition.onend=()=>{
+ recognition.onend=function(){
   if(musicRunning&&!unlocked&&recognition){
-   try{recognition.start()}catch(e){}
+   try{recognition.start()}catch(error){}
   }
  };
 
  try{
   recognition.start();
   return true;
- }catch(e){
+ }catch(error){
   recognition=null;
-
   statusText.textContent=
    'Não foi possível iniciar o microfone. Verifique a permissão do navegador.';
-
   return false;
  }
 }
 
-// COMEÇAR KARAOKÊ: MP3 SÓ TOCA NESTE CLIQUE
+// O KARAOKÊ SUBSTITUI A MÚSICA DE FAZENDINHA
 singButton.addEventListener('click',async()=>{
  if(unlocked||musicRunning)return;
 
@@ -533,15 +504,18 @@ singButton.addEventListener('click',async()=>{
   return;
  }
 
- const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+ const Speech=window.SpeechRecognition||window.webkitSpeechRecognition;
 
- if(!SR){
+ if(!Speech){
   statusText.textContent=
-   'Este navegador não oferece reconhecimento de voz. Experimente Chrome ou outro navegador compatível.';
+   'Este navegador não oferece reconhecimento de voz. Experimente outro navegador compatível.';
   return;
  }
 
  try{
+  musicMode='karaoke';
+  stopFarmMusic();
+
   karaokeAudio.currentTime=0;
   await karaokeAudio.play();
 
@@ -550,11 +524,10 @@ singButton.addEventListener('click',async()=>{
 
   singButton.disabled=true;
   singButton.textContent='🎶 KARAOKÊ EM ANDAMENTO';
-
   stopButton.style.display='block';
 
   karaokeIntro.textContent=
-   'Cante junto com a música! O convite será liberado ao dizer a frase final!';
+   'Cante junto com a música! O convite será liberado ao dizer a frase combinada.';
 
   statusText.textContent=
    '🎤 Cantando! Seu animal é '+selectedAnimal+
@@ -567,7 +540,7 @@ singButton.addEventListener('click',async()=>{
 
   startLyrics();
 
- }catch(e){
+ }catch(error){
   stopKaraoke();
 
   statusText.textContent=
@@ -575,7 +548,6 @@ singButton.addEventListener('click',async()=>{
  }
 });
 
-// BOTÃO PARAR
 stopButton.addEventListener('click',()=>{
  stopKaraoke();
 
