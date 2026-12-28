@@ -5,51 +5,97 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#fff4d8">
-<meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
-<meta http-equiv="Pragma" content="no-cache">
-<meta http-equiv="Expires" content="0">
 <title>Adam — Meu Primeiro Aniversário</title>
 
 <style>
 *{box-sizing:border-box}
-body{margin:0;padding:14px 10px 25px;background:linear-gradient(135deg,#e8efd9,#f9e8bf);font-family:Arial,sans-serif;color:#44351f;text-align:center}
-main{max-width:540px;margin:auto;background:#fff9e9;border:5px solid white;border-radius:24px;overflow:hidden;box-shadow:0 8px 30px #0002}
+body{
+ margin:0;padding:14px 10px 25px;
+ background:linear-gradient(135deg,#e8efd9,#f9e8bf);
+ font-family:Arial,sans-serif;color:#44351f;text-align:center
+}
+main{
+ max-width:540px;margin:auto;background:#fff9e9;
+ border:5px solid white;border-radius:24px;
+ overflow:hidden;box-shadow:0 8px 30px #0002
+}
 .page{display:none}
 .page.active{display:block;animation:appear .3s ease}
 @keyframes appear{from{opacity:0}to{opacity:1}}
 .cover{padding:10px;background:#fff9e9}
-.cover-image{display:block;width:100%;height:auto;border-radius:18px}
-.open-btn,.sing,.stop,.reserve{width:100%;border:0;border-radius:13px;padding:16px 10px;font-size:17px;font-weight:bold;cursor:pointer}
-.open-btn{margin:12px 0;background:linear-gradient(#e9bd48,#d99a22);color:#4b3210;box-shadow:0 4px 0 #b77c17}
-.second-cover{padding:12px;background:#fff9e9}
-.second-cover-image{display:block;width:100%;height:auto;border-radius:18px;border:5px solid white;box-shadow:0 4px 15px #0002}
-.second-cover-copy{font-family:Georgia,serif;color:#315b2c;font-size:21px;font-weight:bold;line-height:1.4}
-.continue-btn{background:linear-gradient(#79b83e,#438a25);color:white;box-shadow:0 4px 0 #2d681d}
-header{background:linear-gradient(135deg,#75a94f,#315b2c);color:white;padding:22px 15px}
+.cover-image,.second-cover-image{
+ display:block;width:100%;height:auto;border-radius:18px
+}
+.open-btn,.sing,.stop,.reserve{
+ width:100%;border:0;border-radius:13px;
+ padding:16px 10px;font-size:17px;font-weight:bold;cursor:pointer
+}
+.open-btn{
+ margin:12px 0;background:linear-gradient(#e9bd48,#d99a22);
+ color:#4b3210;box-shadow:0 4px 0 #b77c17
+}
+.content{padding:16px}
+.second-cover-image{
+ border:5px solid white;box-shadow:0 4px 15px #0002
+}
+.second-cover-copy{
+ font-family:Georgia,serif;color:#315b2c;
+ font-size:21px;font-weight:bold;line-height:1.4
+}
+header{
+ background:linear-gradient(135deg,#75a94f,#315b2c);
+ color:white;padding:18px 15px
+}
 header .animals{font-size:34px}
-header h1{font-family:Georgia,serif;font-size:42px;margin:6px 0}
+header h1{font-family:Georgia,serif;font-size:36px;margin:6px 0}
 header p{margin:5px 0;font-size:17px}
-.content{padding:20px}
 h2{color:#315b2c}
 .intro{line-height:1.5}
-.song{background:#fff0c8;border:2px dashed #d5a83e;border-radius:16px;padding:16px;margin:18px 0}
-.song strong{display:block;color:#a9342b;font-size:18px;line-height:1.7;margin-top:10px}
-.choices{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin:16px 0}
-.choice{background:#edf3e4;color:#315b2c;border:2px solid #c6d7b6;border-radius:12px;padding:12px 6px;font-size:14px;font-weight:bold;cursor:pointer}
+.song{
+ background:#fff0c8;border:2px dashed #d5a83e;
+ border-radius:16px;padding:16px;margin:18px 0
+}
+.song strong{
+ display:block;color:#a9342b;font-size:18px;
+ line-height:1.7;margin-top:10px
+}
+.choices{
+ display:grid;grid-template-columns:repeat(2,1fr);
+ gap:8px;margin:16px 0
+}
+.choice{
+ background:#edf3e4;color:#315b2c;
+ border:2px solid #c6d7b6;border-radius:12px;
+ padding:12px 6px;font-size:14px;font-weight:bold;cursor:pointer
+}
 .choice.selected{background:#315b2c;color:white}
 .choice:disabled{opacity:.6}
-.karaoke{background:#fff7df;border:2px solid #e3c56d;border-radius:18px;padding:17px;margin-top:20px}
+.karaoke{
+ background:#fff7df;border:2px solid #e3c56d;
+ border-radius:18px;padding:17px;margin-top:20px
+}
 .karaoke h3{color:#315b2c;margin-top:0}
-.lyric{font-size:17px;font-weight:bold;line-height:1.6;padding:9px 5px;margin:5px 0;border-radius:9px;color:#897b5d}
+.lyric{
+ font-size:17px;font-weight:bold;line-height:1.6;
+ padding:9px 5px;margin:5px 0;border-radius:9px;color:#897b5d
+}
 .lyric.active{color:white;background:#315b2c}
 .sing{background:#315b2c;color:white;margin-top:12px}
 .stop{background:#b94b3e;color:white;margin-top:8px}
 button:disabled{opacity:.6;cursor:not-allowed}
 #status{min-height:44px;font-size:14px;line-height:1.5;margin:14px 0}
-#details{display:none;text-align:left;border-top:2px dashed #d5bd7e;margin-top:20px;padding-top:15px}
+#details{
+ display:none;text-align:left;border-top:2px dashed #d5bd7e;
+ margin-top:20px;padding-top:15px
+}
 #details.show{display:block}
-.info{background:#edf3e4;border-radius:14px;padding:16px;line-height:2}
-.reserve{display:block;background:#e4b43e;color:#382806;text-align:center;text-decoration:none;margin-top:15px}
+.info{
+ background:#edf3e4;border-radius:14px;padding:16px;line-height:2
+}
+.reserve{
+ display:block;background:#e4b43e;color:#382806;
+ text-align:center;text-decoration:none;margin-top:15px
+}
 .note{font-size:12px;color:#786b51;line-height:1.5}
 footer{background:#315b2c;color:white;padding:15px;font-weight:bold}
 @media(max-width:360px){.choices{grid-template-columns:1fr}}
@@ -59,8 +105,8 @@ footer{background:#315b2c;color:white;padding:15px;font-weight:bold}
 <body>
 <main>
 
-<!-- PRIMEIRA TELA: FOTO COMO CAPA -->
-<div id="coverPage" class="page active">
+<!-- PRIMEIRA TELA: CAPA -->
+<section id="coverPage" class="page active">
  <div class="cover">
   <img src="./adam_invite.jfif"
        alt="Adam — Meu primeiro aniversário"
@@ -70,28 +116,29 @@ footer{background:#315b2c;color:white;padding:15px;font-weight:bold}
    🌻 MAIS INFORMAÇÕES
   </button>
  </div>
-</div>
+</section>
+
+<!-- SEGUNDA TELA: DESAFIO E CONVITE -->
+<section id="challengePage" class="page">
+
+ <div class="content">
+
+  <!-- IMAGEM QUE ANTES ESTAVA NA SEGUNDA TELA -->
+  <img src="./adam-fazendinha.jpg"
+       alt="Adam na fazendinha"
+       class="second-cover-image">
 
   <p class="second-cover-copy">
    Uma aventura no Sítio do Seu Lobato está esperando por você! 🌻
   </p>
 
-  <button type="button" id="enterChallenge" class="open-btn continue-btn">
-   🐮 IR PARA O DESAFIO
-  </button>
- </div>
-</div>
+  <header>
+   <div class="animals">🐮 🐷 🐔 🐴</div>
+   <h1>Sítio do Seu Lobato</h1>
+   <p>O desafio da fazendinha!</p>
+  </header>
 
-<!-- SEGUNDA TELA: DESAFIO E CONVITE -->
- <div class="second-cover">
-  <img src="./adam-fazendinha.jpg"
-       alt="Adam na fazendinha"
-       class="second-cover-image">
-
- </header>
-
- <section class="content">
-  <h2>Bem-vindo ao Sítio do Seu Lobato!</h2>
+  <h2>Bem-vindo à fazendinha!</h2>
 
   <p class="intro">
    Você foi convidado para uma aventura especial.
@@ -189,31 +236,32 @@ footer{background:#315b2c;color:white;padding:15px;font-weight:bold}
     Confira valores, disponibilidade e condições diretamente na página de reserva.
    </p>
   </div>
- </section>
+
+ </div>
 
  <footer>Com carinho, Adam, papai e mamãe! ❤️</footer>
-</div>
+</section>
+
 </main>
 
-<!-- ÁUDIO DO KARAOKÊ -->
-<audio id="karaokeAudio" src="./seu-lobato-karaoke.mp3" preload="auto"></audio>
+<audio id="karaokeAudio"
+       src="./seu-lobato-karaoke.mp3"
+       preload="auto"></audio>
 
 <script>
 const coverPage=document.getElementById('coverPage');
-const secondCoverPage=document.getElementById('secondCoverPage');
 const challengePage=document.getElementById('challengePage');
 const karaokeAudio=document.getElementById('karaokeAudio');
 
 const openButton=document.getElementById('openInvite');
-const enterButton=document.getElementById('enterChallenge');
 
 let farmContext=null;
 let farmTimer=null;
 let farmPlaying=false;
 let farmStarted=false;
+let farmStarting=false;
 let musicMode='farm';
 
-// Instrumental original com clima alegre de fazendinha.
 const farmNotes=[
  523.25,659.25,783.99,659.25,
  587.33,698.46,783.99,698.46,
@@ -255,13 +303,15 @@ function farmLoop(){
 }
 
 async function startFarmMusic(){
- if(farmStarted||musicMode!=='farm')return;
+ if(farmStarted||farmStarting||musicMode!=='farm')return;
 
  const Audio=window.AudioContext||window.webkitAudioContext;
  if(!Audio)return;
 
+ farmStarting=true;
+
  try{
-  farmContext=new Audio();
+  if(!farmContext)farmContext=new Audio();
   await farmContext.resume();
 
   farmPlaying=true;
@@ -269,6 +319,8 @@ async function startFarmMusic(){
   farmLoop();
  }catch(error){
   farmPlaying=false;
+ }finally{
+  farmStarting=false;
  }
 }
 
@@ -287,32 +339,22 @@ function stopFarmMusic(){
  }
 }
 
-// Tenta iniciar automaticamente ao abrir o link.
-// Se o Safari bloquear, o primeiro toque inicia a música.
-window.addEventListener('load',()=>{
- startFarmMusic();
-});
+window.addEventListener('load',startFarmMusic);
 
+// O Safari pode exigir um toque do usuário para liberar o áudio.
 document.addEventListener('pointerdown',()=>{
  if(!farmStarted&&musicMode==='farm'){
   startFarmMusic();
  }
-},{once:true});
-
-// MUDAR DE TELA SEM PARAR A MÚSICA
-openButton.addEventListener('click',()=>{
- coverPage.classList.remove('active');
- secondCoverPage.classList.add('active');
- window.scrollTo({top:0,behavior:'smooth'});
 });
 
-enterButton.addEventListener('click',()=>{
- secondCoverPage.classList.remove('active');
+openButton.addEventListener('click',()=>{
+ coverPage.classList.remove('active');
  challengePage.classList.add('active');
  window.scrollTo({top:0,behavior:'smooth'});
 });
 
-// ELEMENTOS DO DESAFIO
+// DESAFIO
 const singButton=document.getElementById('sing');
 const stopButton=document.getElementById('stop');
 const statusText=document.getElementById('status');
@@ -434,7 +476,7 @@ function startRecognition(){
 
  if(!Speech){
   statusText.textContent=
-   'Este navegador não oferece reconhecimento de voz. Experimente um navegador compatível.';
+   'Este navegador não oferece reconhecimento de voz. Verifique a compatibilidade.';
   return false;
  }
 
@@ -550,5 +592,6 @@ stopButton.addEventListener('click',()=>{
   'A música foi interrompida. O convite continua bloqueado.';
 });
 </script>
+
 </body>
 </html>
