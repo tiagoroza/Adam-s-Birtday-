@@ -255,7 +255,7 @@ footer{background:#315b2c;color:white;padding:15px;font-weight:bold}
        preload="auto"></audio>
 
 <audio id="bgAudio"
-       src="./musica-fundo.mp3?v=4"
+       src="./musica-fundo.mp3?v=5"
        loop preload="auto"></audio>
 
 <script>
@@ -440,6 +440,10 @@ function openDetails(){
 
  unlocked=true;
  stopKaraoke();
+
+ /* A música de fundo volta a tocar depois de abrir o convite */
+ musicMode='bg';
+ startBackgroundMusic();
 
  details.classList.add('show');
 
