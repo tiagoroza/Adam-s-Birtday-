@@ -116,7 +116,7 @@ footer{background:#315b2c;color:white;padding:15px;font-weight:bold}
 <section id="coverPage" class="page active">
  <div class="cover">
   <div class="cover-image-wrap">
-   <img src="./adam_invite.jfif?v=2"
+   <img src="./adam_invite.jfif?v=4"
         alt="Adam — Meu primeiro aniversário"
         class="cover-image" id="coverImage">
 
@@ -255,7 +255,7 @@ footer{background:#315b2c;color:white;padding:15px;font-weight:bold}
        preload="auto"></audio>
 
 <audio id="bgAudio"
-       src="./musica-fundo.mp3?v=3"
+       src="./musica-fundo.mp3?v=4"
        loop preload="auto"></audio>
 
 <script>
@@ -376,7 +376,11 @@ function checkUnlock(text){
  return /\b(?:pra|para)\s+todo\s+lado\b/.test(normalize(text));
 }
 
-const lineDurations=[5000,5000,4000,4000,5000];
+/* Início de cada verso na música (segundos), medido no
+   trecho 11–34 s da música do YouTube: a voz começa aos 2,6 s
+   e cada verso entra nos tempos abaixo. A letra segue o tempo
+   real do áudio, por isso não dessincroniza. */
+const lineStartTimes=[2.6,7.2,12.2,14.6,17.0];
 
 function highlightLine(index){
  lyrics.forEach(line=>line.classList.remove('active'));
@@ -384,27 +388,28 @@ function highlightLine(index){
  currentLine=index;
 }
 
-function startLyrics(){
- currentLine=0;
- highlightLine(0);
+function syncLyrics(){
+ if(!musicRunning)return;
 
- function nextLine(){
-  if(!musicRunning)return;
-
-  currentLine=(currentLine+1)%5;
-  highlightLine(currentLine);
-
-  lyricTimer=setTimeout(nextLine,lineDurations[currentLine]);
+ const time=karaokeAudio.currentTime;
+ let index=0;
+ for(let i=0;i<lineStartTimes.length;i++){
+  if(time>=lineStartTimes[i])index=i;
  }
+ if(index!==currentLine)highlightLine(index);
+}
 
- lyricTimer=setTimeout(nextLine,lineDurations[0]);
+function startLyrics(){
+ currentLine=-1;
+ syncLyrics();
+ lyricTimer=setInterval(syncLyrics,200);
 }
 
 function stopKaraoke(){
  musicRunning=false;
 
  if(lyricTimer){
-  clearTimeout(lyricTimer);
+  clearInterval(lyricTimer);
   lyricTimer=null;
  }
 
