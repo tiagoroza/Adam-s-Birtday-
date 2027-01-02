@@ -123,7 +123,7 @@ footer{background:#315b2c;color:white;padding:15px;font-weight:bold}
 <section id="coverPage" class="page active">
  <div class="cover">
   <div class="cover-image-wrap">
-   <img src="./capa-adam.jfif?v=10"
+   <img src="./capa-adam.jfif?v=11"
         alt="Adam — Meu primeiro aniversário"
         class="cover-image" id="coverImage">
 
@@ -475,9 +475,8 @@ function stopKaraoke(){
   singButton.disabled=false;
   singButton.textContent='🎤 TENTAR NOVAMENTE';
 
-  /* Volta a musiquinha de fundo quando o karaokê para */
-  musicMode='bg';
-  startBackgroundMusic();
+  /* A música não volta sozinha: para ouvir de novo, a pessoa
+     tem de apertar o botão e começar o karaokê outra vez. */
  }
 }
 
