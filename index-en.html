@@ -1,0 +1,638 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#fff4d8">
+<title>Adam — My First Birthday</title>
+
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;padding:14px 10px 25px;
+ background:linear-gradient(135deg,#e8efd9,#f9e8bf);
+ font-family:Arial,sans-serif;color:#44351f;text-align:center
+}
+main{
+ max-width:540px;margin:auto;background:#fff9e9;
+ border:5px solid white;border-radius:24px;
+ overflow:hidden;box-shadow:0 8px 30px #0002
+}
+.page{display:none}
+.page.active{display:block;animation:appear .3s ease}
+@keyframes appear{from{opacity:0}to{opacity:1}}
+.cover{padding:10px;background:#fff9e9}
+.cover-image-wrap{position:relative}
+.cover-image,.second-cover-image{
+ display:block;width:100%;height:auto;border-radius:18px
+}
+.cover-image{cursor:pointer}
+/* Invisible button over the green play button on the cover */
+.play-btn{
+ position:absolute;left:50%;top:89.6%;width:24%;aspect-ratio:1;
+ transform:translate(-50%,-50%);
+ background:transparent;border:0;border-radius:50%;
+ padding:0;cursor:pointer;
+ animation:pulse 1.8s ease-out infinite
+}
+@keyframes pulse{
+ 0%{box-shadow:0 0 0 0 #ffffffb3}
+ 100%{box-shadow:0 0 0 18px #ffffff00}
+}
+.music-hint{font-size:13px;color:#786b51;margin:2px 0 0}
+.music-toggle{
+ margin-top:8px;background:#315b2c;color:white;border:0;border-radius:20px;
+ padding:10px 18px;font-size:14px;font-weight:bold;cursor:pointer
+}
+.sing,.stop,.reserve{
+ width:100%;border:0;border-radius:13px;
+ padding:16px 10px;font-size:17px;font-weight:bold;cursor:pointer
+}
+.content{padding:16px}
+/* Second screen with a country farm background, with a light
+   veil on top so the text stays readable */
+#challengePage .content{
+ background:
+  linear-gradient(rgba(255,249,233,.82),rgba(255,249,233,.82)),
+  url('./fundo-caipira.jpg?v=7') center top/cover
+}
+.second-cover-image{
+ border:5px solid white;box-shadow:0 4px 15px #0002
+}
+.second-cover-copy{
+ font-family:Georgia,serif;color:#315b2c;
+ font-size:21px;font-weight:bold;line-height:1.4
+}
+h2{color:#315b2c}
+.intro{line-height:1.5}
+.song{
+ background:#fff0c8;border:2px dashed #d5a83e;
+ border-radius:16px;padding:16px;margin:18px 0
+}
+.song strong{
+ display:block;color:#a9342b;font-size:18px;
+ line-height:1.7;margin-top:10px
+}
+.choices{
+ display:grid;grid-template-columns:repeat(2,1fr);
+ gap:8px;margin:16px 0
+}
+.choice{
+ background:#edf3e4;color:#315b2c;
+ border:2px solid #c6d7b6;border-radius:12px;
+ padding:12px 6px;font-size:14px;font-weight:bold;cursor:pointer
+}
+.choice.selected{background:#315b2c;color:white}
+.choice:disabled{opacity:.6}
+.karaoke{
+ background:#fff7df;border:2px solid #e3c56d;
+ border-radius:18px;padding:17px;margin-top:20px
+}
+.karaoke h3{color:#315b2c;margin-top:0}
+.lyric{
+ font-size:17px;font-weight:bold;line-height:1.6;
+ padding:9px 5px;margin:5px 0;border-radius:9px;color:#897b5d
+}
+.lyric.active{color:white;background:#315b2c}
+.sing{background:#315b2c;color:white;margin-top:12px}
+.stop{background:#b94b3e;color:white;margin-top:8px}
+button:disabled{opacity:.6;cursor:not-allowed}
+#status{min-height:44px;font-size:14px;line-height:1.5;margin:14px 0}
+#details{
+ display:none;text-align:left;border-top:2px dashed #d5bd7e;
+ margin-top:20px;padding-top:15px
+}
+#details.show{display:block}
+.info{
+ background:#edf3e4;border-radius:14px;padding:16px;line-height:2
+}
+.reserve{
+ display:block;background:#e4b43e;color:#382806;
+ text-align:center;text-decoration:none;margin-top:15px
+}
+.note{font-size:12px;color:#786b51;line-height:1.5}
+footer{background:#315b2c;color:white;padding:15px;font-weight:bold}
+@media(max-width:360px){.choices{grid-template-columns:1fr}}
+</style>
+</head>
+
+<body>
+<main>
+
+<!-- FIRST SCREEN: COVER -->
+<section id="coverPage" class="page active">
+ <div class="cover">
+  <div class="cover-image-wrap">
+   <img src="./capa-adam-en.jfif?v=1"
+        alt="Adam — My first birthday"
+        class="cover-image" id="coverImage">
+
+   <!-- Green play button on the image: opens the second page -->
+   <button type="button" id="openInvite" class="play-btn"
+           aria-label="Open the invite"></button>
+  </div>
+
+  <p class="music-hint">🎵 Tap the screen to hear the little farm tune</p>
+  <button type="button" id="musicToggle" class="music-toggle">🎵 Play the little tune</button>
+ </div>
+</section>
+
+<!-- SECOND SCREEN: CHALLENGE AND INVITE -->
+<section id="challengePage" class="page">
+
+ <div class="content">
+
+  <!-- ADAM'S SECOND PHOTO AT THE TOP OF THE SECOND PAGE -->
+  <img src="./adam-fazendinha.jpg"
+       alt="Adam at the farm"
+       class="second-cover-image">
+
+  <p class="second-cover-copy">
+   An adventure at Old MacDonald's Farm is waiting for you! 🌻
+  </p>
+
+  <h2>Welcome to the farm!</h2>
+
+  <p class="intro">
+   You've been invited to a very special adventure.
+   But first, you'll have to pass a challenge! 😂
+  </p>
+
+  <div class="song">
+   🎶 FARM CHALLENGE 🎶
+   <strong>
+    Old MacDonald had a farm, E-I-E-I-O!<br>
+    And on that farm he had a [animal], E-I-E-I-O!<br>
+    With a [sound] [sound] here,<br>
+    and a [sound] [sound] there,<br>
+    here a [sound], there a [sound], everywhere a [sound] [sound], E-I-E-I-O!
+   </strong>
+   <p>Choose your animal and get your voice ready!</p>
+  </div>
+
+  <h3>🐾 Choose an animal:</h3>
+
+  <div class="choices">
+   <button class="choice" data-animal="dog">🐶 Dog — woof woof</button>
+   <button class="choice" data-animal="cat">🐱 Cat — meow</button>
+   <button class="choice" data-animal="cow">🐮 Cow — moo</button>
+   <button class="choice" data-animal="horse">🐴 Horse — neigh</button>
+   <button class="choice" data-animal="pig">🐷 Pig — oink oink</button>
+   <button class="choice" data-animal="duck">🦆 Duck — quack quack</button>
+   <button class="choice" data-animal="rooster">🐓 Rooster — cock-a-doodle-doo</button>
+   <button class="choice" data-animal="hen">🐔 Hen — cluck cluck</button>
+   <button class="choice" data-animal="sheep">🐑 Sheep — baa</button>
+   <button class="choice" data-animal="goat">🐐 Goat — maa</button>
+   <button class="choice" data-animal="donkey">🫏 Donkey — hee-haw</button>
+   <button class="choice" data-animal="lion">🦁 Lion — roar</button>
+   <button class="choice" data-animal="monkey">🐵 Monkey — ooh ooh ah ah</button>
+   <button class="choice" data-animal="elephant">🐘 Elephant — trumpet</button>
+   <button class="choice" data-animal="frog">🐸 Frog — ribbit ribbit</button>
+   <button class="choice" data-animal="wolf">🐺 Wolf — howl</button>
+   <button class="choice" data-animal="turkey">🦃 Turkey — gobble gobble</button>
+   <button class="choice" data-animal="bird">🐦 Bird — tweet tweet</button>
+   <button class="choice" data-animal="snake">🐍 Snake — hiss</button>
+  </div>
+
+  <div class="karaoke">
+   <h3>🎤 FARM KARAOKE</h3>
+
+   <p id="karaokeIntro">
+    Choose an animal and press the button to start the music!
+   </p>
+
+   <div id="lyrics">
+    <div class="lyric">🎵 Old MacDonald had a farm, E-I-E-I-O!</div>
+    <div class="lyric">🎵 And on that farm he had a cow, E-I-E-I-O!</div>
+    <div class="lyric">🎵 With a moo moo here and a moo moo there!</div>
+    <div class="lyric">🎵 Here a moo, there a moo!</div>
+    <div class="lyric">🎵 Everywhere a moo moo, E-I-E-I-O!</div>
+   </div>
+
+   <button type="button" id="sing" class="sing">
+    🎤 START THE KARAOKE
+   </button>
+
+   <button type="button" id="stop" class="stop" style="display:none">
+    ⏹️ Stop music
+   </button>
+  </div>
+
+  <p id="status" aria-live="polite">
+   Choose an animal to start!
+  </p>
+
+  <div id="details">
+   <h2 style="text-align:center">🎉 You did it! 🎉</h2>
+
+   <p style="text-align:center">
+    Congratulations! You passed the farm challenge!
+   </p>
+
+   <div class="info">
+    <strong>🏨 Resort:</strong> htop Royal Sun Suites<br>
+    <strong>🇪🇸 Destination:</strong> Spain<br>
+    <strong>📅 Check-in:</strong> 21/04/2027<br>
+    <strong>🧳 Check-out:</strong> 25/04/2027<br>
+    <strong>🎈 Occasion:</strong> Adam's first birthday!
+   </div>
+
+   <p>Each guest should make their own booking using the link below:</p>
+
+   <a class="reserve"
+    href="https://www.loveholidays.ie/holidays/d/l/?date=2027-04-21&amp;departureAirports=DUB&amp;boardBasis=AI&amp;masterId=814765&amp;rooms=2&amp;nights=4&amp;outboundTimeBuckets=0-12&amp;inboundTimeBuckets=12-18&amp;f.kids=Kids+Club&amp;locale=en-IE&amp;utm_source=direct&amp;utm_medium=direct&amp;utm_campaign=ssh-social-share&amp;source=share"
+    target="_blank" rel="noopener">
+    🏖️ MAKE MY BOOKING
+   </a>
+
+   <p class="note">
+    Check prices, availability and conditions directly on the booking page.
+   </p>
+  </div>
+
+ </div>
+
+ <footer>With love, Adam, daddy and mommy! ❤️</footer>
+</section>
+
+</main>
+
+<audio id="karaokeAudio"
+       src="./seu-lobato-karaoke-instrumental.mp3?v=3"
+       preload="auto"></audio>
+
+<audio id="musicAudio"
+       src="./musica-fundo.mp3?v=7"
+       loop preload="auto"></audio>
+
+<script>
+const coverPage=document.getElementById('coverPage');
+const challengePage=document.getElementById('challengePage');
+const karaokeAudio=document.getElementById('karaokeAudio');
+
+const openButton=document.getElementById('openInvite');
+
+/* ============================================================
+   MUSIC — a single audio element for the background tune
+   and for the karaoke theme tune.
+   It plays on the cover, keeps playing on the second page and
+   only stops when the karaoke starts. It is a normal audio
+   file, so it plays on iPhone: the sound starts inside the
+   user's tap. After the invite opens, the same element switches
+   to the karaoke theme (the full Old MacDonald instrumental).
+   Using the same element is what keeps the music playing on
+   iPhone: it already played inside a tap, so the iPhone lets
+   it keep playing when the invite opens, even though the
+   opening comes from the voice and not from a tap.
+   If the start fails, the next tap on the screen tries again.
+   ============================================================ */
+const musicAudio=document.getElementById('musicAudio');
+const musicToggle=document.getElementById('musicToggle');
+const MUSIC_BG='./musica-fundo.mp3?v=7';
+const MUSIC_THEME='./musica-karaoke-tema.mp3?v=7';
+let musicMode='bg'; /* 'bg' | 'karaoke' | 'tema' */
+let loadedTrack=MUSIC_BG;
+
+function currentTrack(){
+ return musicMode==='tema'?MUSIC_THEME:MUSIC_BG;
+}
+
+function setTrack(url){
+ if(loadedTrack!==url){
+  musicAudio.src=url;
+  loadedTrack=url;
+ }
+}
+
+async function startMusic(){
+ if(musicMode==='karaoke')return;
+ if(!musicAudio.paused)return;
+
+ setTrack(currentTrack());
+
+ try{
+  musicAudio.volume=.7;
+  await musicAudio.play();
+  musicToggle.textContent='🔊 Music playing — tap to turn off';
+ }catch(error){
+  /* The iPhone may refuse outside a tap; the next tap
+     on the screen tries again (see the pointerdown below). */
+ }
+}
+
+function stopMusic(){
+ musicAudio.pause();
+ musicToggle.textContent='🎵 Play the little tune';
+}
+
+function resumeMusic(){
+ if(musicMode==='karaoke')return;
+ startMusic();
+}
+
+musicToggle.addEventListener('click',()=>{
+ if(musicAudio.paused){
+  if(!unlocked)musicMode='bg';
+  startMusic();
+ }else{
+  stopMusic();
+ }
+});
+
+/* iPhone (Safari) only releases sound after a user tap,
+   so the music starts on the first tap on the screen.
+   The music button has its own tap, so it does not turn
+   on and off at the same time. */
+document.addEventListener('pointerdown',(event)=>{
+ if(event.target===musicToggle)return;
+ resumeMusic();
+});
+
+function openInvitePage(){
+ coverPage.classList.remove('active');
+ challengePage.classList.add('active');
+ window.scrollTo({top:0,behavior:'smooth'});
+}
+
+/* The green play button on the cover opens the second page.
+   Tapping the cover photo also opens it, so the tap cannot miss. */
+openButton.addEventListener('click',openInvitePage);
+document.getElementById('coverImage').addEventListener('click',openInvitePage);
+
+// CHALLENGE
+const singButton=document.getElementById('sing');
+const stopButton=document.getElementById('stop');
+const statusText=document.getElementById('status');
+const details=document.getElementById('details');
+const karaokeIntro=document.getElementById('karaokeIntro');
+const lyrics=document.querySelectorAll('.lyric');
+
+/* The karaoke MP3 is already cut to start straight at
+   "Old MacDonald had a farm, E-I-E-I-O!" (seconds 11 to 34
+   of the YouTube song, instrumental only), so there is no
+   introduction to skip. */
+const KARAOKE_SKIP_SECONDS=0;
+
+let selectedAnimal=null;
+let recognition=null;
+let musicRunning=false;
+let unlocked=false;
+let transcriptBuffer='';
+let lyricTimer=null;
+let currentLine=0;
+
+document.querySelectorAll('.choice').forEach(choice=>{
+ choice.addEventListener('click',()=>{
+  if(musicRunning||unlocked)return;
+
+  document.querySelectorAll('.choice').forEach(button=>{
+   button.classList.remove('selected');
+  });
+
+  choice.classList.add('selected');
+  selectedAnimal=choice.dataset.animal;
+
+  statusText.textContent=
+   'You chose '+selectedAnimal+
+   '! Now get ready to sing and imitate the sound.';
+ });
+});
+
+function normalize(text){
+ return text.toLowerCase()
+  .normalize('NFD')
+  .replace(/[\u0300-\u036f]/g,'')
+  .replace(/[^a-z0-9\s]/g,' ')
+  .replace(/\s+/g,' ')
+  .trim();
+}
+
+function checkUnlock(text){
+ return /\beverywhere\b/.test(normalize(text));
+}
+
+/* Start of each line in the song (seconds), measured on the
+   11–34 s clip of the YouTube song: the voice starts at 2.6 s
+   and each line comes in at the times below. The lyrics follow
+   the audio's real time, so they never go out of sync. */
+const lineStartTimes=[2.6,7.2,12.2,14.6,17.0];
+
+function highlightLine(index){
+ lyrics.forEach(line=>line.classList.remove('active'));
+ lyrics[index].classList.add('active');
+ currentLine=index;
+}
+
+function syncLyrics(){
+ if(!musicRunning)return;
+
+ const time=karaokeAudio.currentTime;
+ let index=0;
+ for(let i=0;i<lineStartTimes.length;i++){
+  if(time>=lineStartTimes[i])index=i;
+ }
+ if(index!==currentLine)highlightLine(index);
+}
+
+function startLyrics(){
+ currentLine=-1;
+ syncLyrics();
+ lyricTimer=setInterval(syncLyrics,200);
+}
+
+function stopKaraoke(){
+ musicRunning=false;
+
+ if(lyricTimer){
+  clearInterval(lyricTimer);
+  lyricTimer=null;
+ }
+
+ if(recognition){
+  const oldRecognition=recognition;
+  recognition=null;
+  try{oldRecognition.stop()}catch(error){}
+ }
+
+ karaokeAudio.pause();
+ karaokeAudio.currentTime=0;
+
+ lyrics.forEach(line=>line.classList.remove('active'));
+ stopButton.style.display='none';
+
+ if(!unlocked){
+  singButton.disabled=false;
+  singButton.textContent='🎤 TRY AGAIN';
+
+  /* The music does not come back on its own: to hear it again,
+     the person has to press the button and start the karaoke again. */
+ }
+}
+
+function openDetails(){
+ if(unlocked)return;
+
+ unlocked=true;
+ stopKaraoke();
+
+ /* After the invite opens, the karaoke theme keeps playing,
+    on the same audio element that already played inside a tap —
+    that is why the iPhone lets it keep playing. */
+ musicMode='tema';
+ startMusic();
+
+ details.classList.add('show');
+
+ statusText.textContent=
+  '🎉 You said EVERYWHERE! The invite is unlocked!';
+
+ singButton.textContent='🎉 INVITE UNLOCKED!';
+ singButton.disabled=true;
+
+ document.querySelectorAll('.choice').forEach(button=>{
+  button.disabled=true;
+ });
+
+ details.scrollIntoView({behavior:'smooth',block:'start'});
+}
+
+/* If the music ends and the person did not say "everywhere",
+   the invite stays locked and they have to try again. */
+karaokeAudio.addEventListener('ended',()=>{
+ if(unlocked)return;
+
+ stopKaraoke();
+
+ karaokeIntro.textContent=
+  'The music ended and the invite is still locked.';
+ statusText.textContent=
+  "You didn't say EVERYWHERE. Tap TRY AGAIN and sing once more!";
+});
+
+function startRecognition(){
+ const Speech=window.SpeechRecognition||window.webkitSpeechRecognition;
+
+ if(!Speech){
+  statusText.textContent=
+   "This browser doesn't offer speech recognition. Check compatibility.";
+  return false;
+ }
+
+ recognition=new Speech();
+ recognition.lang='en-US';
+ recognition.continuous=true;
+ recognition.interimResults=true;
+ recognition.maxAlternatives=3;
+
+ recognition.onresult=function(event){
+  if(unlocked)return;
+
+  for(let i=event.resultIndex;i<event.results.length;i++){
+   for(let j=0;j<event.results[i].length;j++){
+    transcriptBuffer+=' '+event.results[i][j].transcript;
+
+    if(checkUnlock(transcriptBuffer)){
+     openDetails();
+     return;
+    }
+   }
+  }
+ };
+
+ recognition.onerror=function(event){
+  if(unlocked||event.error==='aborted')return;
+
+  statusText.textContent=
+   'Microphone problem: '+event.error+
+   '. Check the permission and try again.';
+
+  stopKaraoke();
+ };
+
+ recognition.onend=function(){
+  if(musicRunning&&!unlocked&&recognition){
+   try{recognition.start()}catch(error){}
+  }
+ };
+
+ try{
+  recognition.start();
+  return true;
+ }catch(error){
+  recognition=null;
+  statusText.textContent=
+   "Couldn't start the microphone. Check the browser permission.";
+  return false;
+ }
+}
+
+// THE KARAOKE REPLACES THE BACKGROUND MUSIC
+singButton.addEventListener('click',async()=>{
+ if(unlocked||musicRunning)return;
+
+ if(!selectedAnimal){
+  statusText.textContent=
+   'First choose an animal to join the karaoke!';
+  return;
+ }
+
+ const Speech=window.SpeechRecognition||window.webkitSpeechRecognition;
+
+ if(!Speech){
+  statusText.textContent=
+   "This browser doesn't offer speech recognition. Try another compatible browser.";
+  return;
+ }
+
+ try{
+  /* Stop the background tune and start the karaoke */
+  musicMode='karaoke';
+  stopMusic();
+
+  /* Skip the MP3 introduction: it starts straight at
+     "Old MacDonald had a farm, E-I-E-I-O!" */
+  karaokeAudio.currentTime=KARAOKE_SKIP_SECONDS;
+  await karaokeAudio.play();
+
+  transcriptBuffer='';
+  musicRunning=true;
+
+  singButton.disabled=true;
+  singButton.textContent='🎶 KARAOKE IN PROGRESS';
+  stopButton.style.display='block';
+
+  karaokeIntro.textContent=
+   'Sing along with the music! The invite will unlock when you say the magic word.';
+
+  statusText.textContent=
+   '🎤 Singing! Your animal is '+selectedAnimal+
+   ". Don't forget to sing EVERYWHERE!";
+
+  if(!startRecognition()){
+   stopKaraoke();
+   return;
+  }
+
+  startLyrics();
+
+ }catch(error){
+  stopKaraoke();
+
+  statusText.textContent=
+   "Couldn't play the MP3. Check that seu-lobato-karaoke-instrumental.mp3 is in the same folder as index.html.";
+ }
+});
+
+stopButton.addEventListener('click',()=>{
+ stopKaraoke();
+
+ karaokeIntro.textContent=
+  'Karaoke paused. Whenever you like, try again!';
+
+ statusText.textContent=
+  'The music was stopped. The invite is still locked.';
+});
+</script>
+
+</body>
+</html>

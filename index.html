@@ -261,12 +261,8 @@ footer{background:#315b2c;color:white;padding:15px;font-weight:bold}
        src="./seu-lobato-karaoke-instrumental.mp3?v=3"
        preload="auto"></audio>
 
-<audio id="bgAudio"
+<audio id="musicAudio"
        src="./musica-fundo.mp3?v=7"
-       loop preload="auto"></audio>
-
-<audio id="themeAudio"
-       src="./musica-karaoke-tema.mp3?v=7"
        loop preload="auto"></audio>
 
 <script>
@@ -277,76 +273,69 @@ const karaokeAudio=document.getElementById('karaokeAudio');
 const openButton=document.getElementById('openInvite');
 
 /* ============================================================
-   MÚSICA DE FUNDO — instrumental da música do YouTube (MP3)
+   MÚSICA — um só elemento de áudio para a música de fundo
+   e para a música do tema do karaokê.
    Toca na capa, continua na segunda página e só para quando
    o karaokê começa. É um ficheiro de áudio normal, por isso
    toca no iPhone: o som arranca dentro do toque do usuário.
-   Depois de abrir o convite, continua a música do tema do
-   karaokê (o instrumental completo do Sítio do Seu Lobato).
+   Depois de abrir o convite, o mesmo elemento passa a tocar
+   o tema do karaokê (o instrumental completo do Sítio do Seu
+   Lobato). Usar o mesmo elemento é o que faz a música
+   continuar no iPhone: ele já tocou dentro de um toque, por
+   isso o iPhone deixa-o continuar a tocar quando o convite
+   abre, mesmo que a abertura venha da voz e não de um toque.
+   Se o arranque falhar, o próximo toque na tela tenta de novo.
    ============================================================ */
-const bgAudio=document.getElementById('bgAudio');
-const themeAudio=document.getElementById('themeAudio');
+const musicAudio=document.getElementById('musicAudio');
 const musicToggle=document.getElementById('musicToggle');
-let musicMode='bg';
-let bgStarted=false;
-let themeStarted=false;
+const MUSIC_BG='./musica-fundo.mp3?v=7';
+const MUSIC_THEME='./musica-karaoke-tema.mp3?v=7';
+let musicMode='bg'; /* 'bg' | 'karaoke' | 'tema' */
+let loadedTrack=MUSIC_BG;
 
-async function startThemeMusic(){
- if(themeStarted)return;
+function currentTrack(){
+ return musicMode==='tema'?MUSIC_THEME:MUSIC_BG;
+}
 
- try{
-  themeAudio.volume=.7;
-  await themeAudio.play();
-  themeStarted=true;
-  musicToggle.textContent='🔊 Música a tocar — toque para desligar';
- }catch(error){
-  themeStarted=false;
+function setTrack(url){
+ if(loadedTrack!==url){
+  musicAudio.src=url;
+  loadedTrack=url;
  }
 }
 
-function stopThemeMusic(){
- themeAudio.pause();
- themeStarted=false;
+async function startMusic(){
+ if(musicMode==='karaoke')return;
+ if(!musicAudio.paused)return;
+
+ setTrack(currentTrack());
+
+ try{
+  musicAudio.volume=.7;
+  await musicAudio.play();
+  musicToggle.textContent='🔊 Música a tocar — toque para desligar';
+ }catch(error){
+  /* O iPhone pode recusar fora de um toque; o próximo toque
+     na tela tenta de novo (ver o pointerdown abaixo). */
+ }
+}
+
+function stopMusic(){
+ musicAudio.pause();
  musicToggle.textContent='🎵 Tocar musiquinha';
 }
 
 function resumeMusic(){
- if(unlocked){
-  startThemeMusic();
- }else{
-  startBackgroundMusic();
- }
-}
-
-async function startBackgroundMusic(){
- if(musicMode!=='bg'||bgStarted)return;
-
- try{
-  bgAudio.volume=.7;
-  await bgAudio.play();
-  bgStarted=true;
-  musicToggle.textContent='🔊 Música a tocar — toque para desligar';
- }catch(error){
-  bgStarted=false;
- }
-}
-
-function stopBackgroundMusic(){
- bgAudio.pause();
- bgStarted=false;
- musicToggle.textContent='🎵 Tocar musiquinha';
+ if(musicMode==='karaoke')return;
+ startMusic();
 }
 
 musicToggle.addEventListener('click',()=>{
- if(bgStarted){
-  stopBackgroundMusic();
- }else if(themeStarted){
-  stopThemeMusic();
- }else if(unlocked){
-  startThemeMusic();
+ if(musicAudio.paused){
+  if(!unlocked)musicMode='bg';
+  startMusic();
  }else{
-  musicMode='bg';
-  startBackgroundMusic();
+  stopMusic();
  }
 });
 
@@ -486,9 +475,11 @@ function openDetails(){
  unlocked=true;
  stopKaraoke();
 
- /* Depois de abrir o convite, continua a música do tema do karaokê */
+ /* Depois de abrir o convite, continua a música do tema do karaokê,
+    no mesmo elemento de áudio que já tocou no toque do usuário —
+    é por isso que o iPhone deixa continuar a tocar. */
  musicMode='tema';
- startThemeMusic();
+ startMusic();
 
  details.classList.add('show');
 
@@ -596,7 +587,7 @@ singButton.addEventListener('click',async()=>{
  try{
   /* Para a musiquinha de fundo e entra o karaokê */
   musicMode='karaoke';
-  stopBackgroundMusic();
+  stopMusic();
 
   /* Pula a introdução do MP3: começa direto no
      "Seu Lobato tinha um sítio, IA, IA, Ô!" */
