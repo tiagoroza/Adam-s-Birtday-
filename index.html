@@ -22,17 +22,27 @@ main{
 .page.active{display:block;animation:appear .3s ease}
 @keyframes appear{from{opacity:0}to{opacity:1}}
 .cover{padding:10px;background:#fff9e9}
+.cover-image-wrap{position:relative}
 .cover-image,.second-cover-image{
  display:block;width:100%;height:auto;border-radius:18px
 }
+.cover-image{cursor:pointer}
+/* Botão invisível sobre o botão verde de play da capa */
+.play-btn{
+ position:absolute;left:50%;top:89.6%;width:24%;aspect-ratio:1;
+ transform:translate(-50%,-50%);
+ background:transparent;border:0;border-radius:50%;
+ padding:0;cursor:pointer;
+ animation:pulse 1.8s ease-out infinite
+}
+@keyframes pulse{
+ 0%{box-shadow:0 0 0 0 #ffffffb3}
+ 100%{box-shadow:0 0 0 18px #ffffff00}
+}
 .music-hint{font-size:13px;color:#786b51;margin:2px 0 0}
-.open-btn,.sing,.stop,.reserve{
+.sing,.stop,.reserve{
  width:100%;border:0;border-radius:13px;
  padding:16px 10px;font-size:17px;font-weight:bold;cursor:pointer
-}
-.open-btn{
- margin:12px 0;background:linear-gradient(#e9bd48,#d99a22);
- color:#4b3210;box-shadow:0 4px 0 #b77c17
 }
 .content{padding:16px}
 .second-cover-image{
@@ -101,13 +111,15 @@ footer{background:#315b2c;color:white;padding:15px;font-weight:bold}
 <!-- PRIMEIRA TELA: CAPA -->
 <section id="coverPage" class="page active">
  <div class="cover">
-  <img src="./adam_invite.jfif"
-       alt="Adam — Meu primeiro aniversário"
-       class="cover-image">
+  <div class="cover-image-wrap">
+   <img src="./adam_invite.jfif"
+        alt="Adam — Meu primeiro aniversário"
+        class="cover-image" id="coverImage">
 
-  <button type="button" id="openInvite" class="open-btn">
-   🌻 MAIS INFORMAÇÕES
-  </button>
+   <!-- Botão verde de play da imagem: abre a segunda página -->
+   <button type="button" id="openInvite" class="play-btn"
+           aria-label="Abrir o convite"></button>
+  </div>
 
   <p class="music-hint">🎵 Toque na tela para ouvir a musiquinha da fazendinha</p>
  </div>
@@ -314,7 +326,8 @@ function bgLoop(){
 }
 
 async function startBackgroundMusic(){
- if(bgPlaying||bgStarting||musicMode!=='bg')return;
+ if(bgStarting||musicMode!=='bg')return;
+ if(bgPlaying&&bgContext&&bgContext.state==='running')return;
 
  const Audio=window.AudioContext||window.webkitAudioContext;
  if(!Audio)return;
@@ -324,6 +337,14 @@ async function startBackgroundMusic(){
  try{
   if(!bgContext)bgContext=new Audio();
   await bgContext.resume();
+
+  /* No iPhone o som só é liberado dentro de um toque do usuário.
+     Se o contexto continuar suspenso, não marca como tocando,
+     para o próximo toque tentar de novo. */
+  if(bgContext.state!=='running'){
+   bgPlaying=false;
+   return;
+  }
 
   bgPlaying=true;
   bgLoop();
@@ -352,18 +373,28 @@ function stopBackgroundMusic(){
 window.addEventListener('load',startBackgroundMusic);
 
 /* O iPhone (Safari) só libera som depois de um toque do usuário,
-   por isso a música começa no primeiro toque na tela. */
+   por isso a música começa no primeiro toque na tela. Se o contexto
+   ficou suspenso na tentativa anterior, retoma ele aqui. */
 document.addEventListener('pointerdown',()=>{
- if(musicMode==='bg'){
-  startBackgroundMusic();
+ if(musicMode!=='bg')return;
+
+ if(bgContext&&bgContext.state==='suspended'){
+  bgContext.resume().catch(()=>{});
  }
+
+ startBackgroundMusic();
 });
 
-openButton.addEventListener('click',()=>{
+function openInvitePage(){
  coverPage.classList.remove('active');
  challengePage.classList.add('active');
  window.scrollTo({top:0,behavior:'smooth'});
-});
+}
+
+/* O botão verde de play da capa abre a segunda página.
+   Tocar na foto da capa também abre, para não errar o toque. */
+openButton.addEventListener('click',openInvitePage);
+document.getElementById('coverImage').addEventListener('click',openInvitePage);
 
 // DESAFIO
 const singButton=document.getElementById('sing');
