@@ -49,6 +49,13 @@ main{
  padding:16px 10px;font-size:17px;font-weight:bold;cursor:pointer
 }
 .content{padding:16px}
+/* Segunda tela com fundo de tema caipira, com véu claro por
+   cima para o texto continuar legível */
+#challengePage .content{
+ background:
+  linear-gradient(rgba(255,249,233,.82),rgba(255,249,233,.82)),
+  url('./fundo-caipira.jpg?v=7') center top/cover
+}
 .second-cover-image{
  border:5px solid white;box-shadow:0 4px 15px #0002
 }
@@ -116,7 +123,7 @@ footer{background:#315b2c;color:white;padding:15px;font-weight:bold}
 <section id="coverPage" class="page active">
  <div class="cover">
   <div class="cover-image-wrap">
-   <img src="./adam_invite.jfif?v=6"
+   <img src="./adam_invite.jfif?v=7"
         alt="Adam — Meu primeiro aniversário"
         class="cover-image" id="coverImage">
 
@@ -255,7 +262,11 @@ footer{background:#315b2c;color:white;padding:15px;font-weight:bold}
        preload="auto"></audio>
 
 <audio id="bgAudio"
-       src="./musica-fundo.mp3?v=6"
+       src="./musica-fundo.mp3?v=7"
+       loop preload="auto"></audio>
+
+<audio id="themeAudio"
+       src="./musica-karaoke-tema.mp3?v=7"
        loop preload="auto"></audio>
 
 <script>
@@ -266,15 +277,46 @@ const karaokeAudio=document.getElementById('karaokeAudio');
 const openButton=document.getElementById('openInvite');
 
 /* ============================================================
-   MÚSICA DE FUNDO — instrumental caipira infantil (MP3)
+   MÚSICA DE FUNDO — instrumental da música do YouTube (MP3)
    Toca na capa, continua na segunda página e só para quando
    o karaokê começa. É um ficheiro de áudio normal, por isso
    toca no iPhone: o som arranca dentro do toque do usuário.
+   Depois de abrir o convite, continua a música do tema do
+   karaokê (o instrumental completo do Sítio do Seu Lobato).
    ============================================================ */
 const bgAudio=document.getElementById('bgAudio');
+const themeAudio=document.getElementById('themeAudio');
 const musicToggle=document.getElementById('musicToggle');
 let musicMode='bg';
 let bgStarted=false;
+let themeStarted=false;
+
+async function startThemeMusic(){
+ if(themeStarted)return;
+
+ try{
+  themeAudio.volume=.7;
+  await themeAudio.play();
+  themeStarted=true;
+  musicToggle.textContent='🔊 Música a tocar — toque para desligar';
+ }catch(error){
+  themeStarted=false;
+ }
+}
+
+function stopThemeMusic(){
+ themeAudio.pause();
+ themeStarted=false;
+ musicToggle.textContent='🎵 Tocar musiquinha';
+}
+
+function resumeMusic(){
+ if(unlocked){
+  startThemeMusic();
+ }else{
+  startBackgroundMusic();
+ }
+}
 
 async function startBackgroundMusic(){
  if(musicMode!=='bg'||bgStarted)return;
@@ -298,6 +340,10 @@ function stopBackgroundMusic(){
 musicToggle.addEventListener('click',()=>{
  if(bgStarted){
   stopBackgroundMusic();
+ }else if(themeStarted){
+  stopThemeMusic();
+ }else if(unlocked){
+  startThemeMusic();
  }else{
   musicMode='bg';
   startBackgroundMusic();
@@ -310,7 +356,7 @@ musicToggle.addEventListener('click',()=>{
    e desligar ao mesmo tempo. */
 document.addEventListener('pointerdown',(event)=>{
  if(event.target===musicToggle)return;
- startBackgroundMusic();
+ resumeMusic();
 });
 
 function openInvitePage(){
@@ -441,9 +487,9 @@ function openDetails(){
  unlocked=true;
  stopKaraoke();
 
- /* A música de fundo volta a tocar depois de abrir o convite */
- musicMode='bg';
- startBackgroundMusic();
+ /* Depois de abrir o convite, continua a música do tema do karaokê */
+ musicMode='tema';
+ startThemeMusic();
 
  details.classList.add('show');
 
